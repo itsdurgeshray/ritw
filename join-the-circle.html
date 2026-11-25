@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the Circle | Retreats in the Wild</title>
+<meta name="description" content="Reserve your place on a Retreats in the Wild journey. Three short steps, no payment on this page.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wdth,wght@0,8..144,50..150,200..500;1,8..144,50..150,200..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ritw.css">
+<link rel="stylesheet" href="css/ritw-shell.css">
+<style>
+.join{padding:calc(var(--navh) + clamp(48px,5vw,80px)) 0 clamp(48px,5vw,72px);background:var(--grey)}
+.join h1{margin-top:16px;font-family:var(--display);font-weight:400;font-size:clamp(42px,4.6vw,66px);line-height:1.02}
+.join .pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;align-items:stretch}
+.jcard{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,3vw,40px);min-height:460px;display:flex;flex-direction:column}
+.jcard form{display:flex;flex-direction:column;flex:1}
+.stepno{font-size:13px;font-weight:500;color:var(--muted)}
+.stepno b{font-weight:500;color:var(--slate)}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:12px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{background:transparent;transition:background .5s}
+.prog i.on{background:var(--slate)}
+.fstep{display:none;border:0;min-width:0;padding:0;margin:20px 0 0}
+.fstep.on{display:block;animation:fin .5s var(--ease)}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+.fstep legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.jcard .fld>label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.jcard .fld input,.jcard .fld select,.jcard .fld textarea{background:var(--grey);border-color:transparent}
+.jcard .fld textarea{min-height:96px}
+.fnav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.fnav .btn{padding:12px 24px}
+.fnav .btn[hidden]{display:none}
+.fnav [data-back][hidden]{display:inline-flex;visibility:hidden}
+.fnav [data-next],.fnav [data-send]{margin-left:auto}
+.disc{margin-top:14px;font-size:13px;color:var(--muted)}
+.disc a{color:var(--slate);text-underline-offset:3px;text-decoration-color:var(--orange)}
+.bm-note{display:none;margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(250,148,47,.12);font-size:14px}
+.bm .bm-note{display:block}
+.jphoto{position:relative;border-radius:18px;overflow:hidden;min-height:460px;color:var(--cream);display:flex;align-items:flex-end;isolation:isolate}
+.jphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:opacity .5s}
+.jphoto::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(20,24,26,.78),rgba(20,24,26,0) 55%)}
+.jphoto .t{padding:26px 28px}
+.jphoto small{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--orange)}
+.jphoto b{display:block;margin-top:6px;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1}
+.jphoto span{display:block;margin-top:4px;font-size:15px;color:rgba(247,244,236,.85)}
+.talk{margin-top:28px;text-align:center;font-size:15px;color:var(--muted)}
+.talk a{color:var(--slate);font-weight:500;text-underline-offset:3px;text-decoration-color:var(--orange)}
+/* reassurance strip: three short points in one rounded panel */
+.rs-strip{width:min(1240px,100% - 48px);margin:0 auto clamp(56px,6vw,88px);border:1px solid var(--line);border-radius:18px;background:var(--white);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:28px 0}
+.rs-strip>div{padding:6px 20px}
+.rs-strip>div+div{border-left:1px solid var(--line)}
+.rs-strip svg{width:26px;height:26px;color:var(--slate)}
+.rs-strip b{display:block;margin-top:10px;font-family:var(--display);font-weight:400;font-size:22px}
+.rs-strip span{display:block;margin-top:4px;font-size:14.5px;color:var(--muted)}
+@media (max-width:860px){.join .pair{grid-template-columns:1fr}.jphoto{min-height:260px;order:-1}.rs-strip{grid-template-columns:1fr;padding:12px 0}.rs-strip>div{padding:18px}.rs-strip>div+div{border-left:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body class="head-solid" data-page="join">
+<div data-ritw="header"></div>
+<main id="main">
+
+<!-- ================= 1 JOIN THE CIRCLE: heading, form card and a full-height retreat photo ================= -->
+<section class="join" aria-labelledby="j-h">
+  <div class="wrap">
+    <div class="rv"><p class="ey">Join us</p><h1 id="j-h">Join the circle</h1></div>
+    <div class="pair">
+      <div class="jcard rv">
+        <form class="msform" id="jform" novalidate>
+          <p class="stepno" aria-live="polite">Step 1 of 3</p>
+          <div class="prog" aria-hidden="true"><i></i><i></i><i></i></div>
+
+          <fieldset class="fstep">
+            <legend>Choose your retreat</legend>
+            <div class="fld"><label for="j-retreat">Find your retreat</label>
+              <select id="j-retreat" name="retreat" required>
+                <option value="">Find your retreat</option>
+                <option value="india-pilgrimage" data-img="img/r-india.jpg" data-when="11 to 20 Jan 2027">The Incredible India Pilgrimage</option>
+                <option value="untamed-men" data-img="img/r-untamed.jpg" data-when="19 to 24 Feb 2027">Untamed Men</option>
+                <option value="business-mastery" data-img="img/r-business.jpg" data-when="12 to 17 Mar 2027 · by application">Business Mastery</option>
+                <option value="wild-woman" data-img="img/r-wildwoman.jpg" data-when="26 to 31 Mar 2027">Wild Woman</option>
+                <option value="machu-picchu" data-img="img/r-peru.jpg" data-when="18 to 28 May 2027">A Pilgrimage to Purpose: Machu Picchu</option>
+                <option value="bali" data-img="img/r-bali.jpg" data-when="25 May to 4 Jun 2027">Ignite Your Soul: Bali</option>
+                <option value="kintsugi" data-img="img/p-seeker.jpg" data-when="8 to 14 Aug 2027">Kintsugi</option>
+                <option value="camino" data-img="img/p-builder.jpg" data-when="Spain · dates soon">Camino Primitivo</option>
+                <option value="egypt" data-img="img/feminine-edge.jpg" data-when="Egypt · dates soon">Discover the Temple Within</option>
+                <option value="durban" data-img="img/r-durban.jpg" data-when="Durban · dates soon">Awakening</option>
+                <option value="wild-eyes" data-img="img/hero-elephant.jpg" data-when="Nambwa · dates soon">Wild Eyes</option>
+              </select></div>
+            <p class="bm-note">Business Mastery is by application. Tell us about your work in step 3.</p>
+          </fieldset>
+
+          <fieldset class="fstep">
+            <legend>About you</legend>
+            <div class="frow2">
+              <div class="fld"><label for="j-fn">First name</label><input id="j-fn" name="first_name" autocomplete="given-name" placeholder="First name" required></div>
+              <div class="fld"><label for="j-ln">Last name</label><input id="j-ln" name="last_name" autocomplete="family-name" placeholder="Last name" required></div>
+            </div>
+            <div class="frow2">
+              <div class="fld"><label for="j-em">Email</label><input id="j-em" name="email" type="email" autocomplete="email" placeholder="Email" required></div>
+              <div class="fld"><label for="j-tel">Phone or WhatsApp</label><input id="j-tel" name="phone" type="tel" autocomplete="tel" placeholder="Phone or WhatsApp" required></div>
+            </div>
+            <div class="fld"><label for="j-co">Country</label><input id="j-co" name="country" autocomplete="country-name" placeholder="Country" required></div>
+          </fieldset>
+
+          <fieldset class="fstep">
+            <legend>A little about you</legend>
+            <div class="fld"><label for="j-why">What’s calling you to this?</label><textarea id="j-why" name="why" placeholder="What’s calling you to this?" required></textarea></div>
+            <div class="fld"><label for="j-src">How did you hear about us?</label>
+              <select id="j-src" name="source" required>
+                <option value="">How did you hear about us?</option><option>A friend or past guest</option><option>Instagram</option><option>Facebook</option><option>Google search</option><option>A facilitator</option><option>A podcast or article</option><option>Other</option>
+              </select></div>
+            <div class="fld"><label for="j-else">Anything else (optional)</label><input id="j-else" name="else" placeholder="Anything else? (optional)"></div>
+          </fieldset>
+
+          <div class="fnav">
+            <button class="btn" type="button" data-back>Back</button>
+            <button class="btn" type="button" data-next>Next →</button>
+            <button class="btn btn-fill" type="submit" data-send>Reserve my place</button>
+          </div>
+          <p class="disc" id="disc" hidden>By sending this, you agree we may contact you about your reservation. <a href="#">Privacy policy</a></p>
+          <div class="sent" role="status"><span class="fly" aria-hidden="true"></span><b>Your place is being held.</b><span>Next, you’ll be taken to that retreat’s booking page to reserve.</span></div>
+        </form>
+      </div>
+      <div class="jphoto rv d2" aria-live="polite">
+        <img id="j-img" src="img/r-wildwoman.jpg" alt="" width="1400" height="525">
+        <div class="t"><small>Your retreat</small><b id="j-name">Choose your journey</b><span id="j-date">Eleven journeys across seven countries</span></div>
+      </div>
+    </div>
+    <p class="talk rv">Prefer to talk? <a href="tel:+264811252122">Call us</a> or <a href="https://wa.me/264811252122">WhatsApp us</a></p>
+  </div>
+</section>
+
+<!-- ================= 2 REASSURANCE STRIP ================= -->
+<!-- [CONFIRM] group size and reply time -->
+<section class="bg-grey" aria-label="What to expect" style="padding-top:1px">
+  <div class="rs-strip rv">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="9" r="2.5"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 2.8-4.5 5-4.5s4.2 1.5 5 4.5"/></svg><b>A small group</b><span>Up to 16 guests</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 21l4-4h0M8 10h8M8 13h5"/></svg><b>Contact person replies</b><span>Within one working day</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>No payment here</b><span>You’ll reserve on the next page</span></div>
+  </div>
+</section>
+
+</main>
+<div data-ritw="footer" data-variant="mini"></div>
+<script src="js/ritw-shell.js"></script>
+<script src="js/site.js"></script>
+<script>
+/* the photo follows the chosen retreat; Business Mastery becomes an application */
+(() => {
+  const f = document.getElementById("jform"), sel = document.getElementById("j-retreat"), img = document.getElementById("j-img"), nm = document.getElementById("j-name"), dt = document.getElementById("j-date"), disc = document.getElementById("disc"), send = f.querySelector("[data-send]");
+  const sync = () => {
+    const o = sel.selectedOptions[0]; if (!o || !o.value) return;
+    img.style.opacity = 0; setTimeout(() => { img.src = o.dataset.img; img.style.opacity = 1; }, 200);
+    nm.textContent = o.textContent; dt.textContent = o.dataset.when;
+    const bm = o.value === "business-mastery"; f.classList.toggle("bm", bm); send.textContent = bm ? "Send my application" : "Reserve my place";
+  };
+  sel.addEventListener("change", sync);
+  f.addEventListener("step", e => disc.hidden = e.detail !== 2);
+  sync();
+})();
+</script>
+</body>
+</html>

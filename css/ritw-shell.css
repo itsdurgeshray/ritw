@@ -1,0 +1,96 @@
+/* =====================================================================
+   Retreats in the Wild · site shell (header, mobile drawer, footer)
+   Per the RITW References document: RITW logo left, navigation centred,
+   button right; RITW footer (logo, Retreats / The Experience / About Us /
+   Contact) under a landscape silhouette. Retreats in the Wild colours and type throughout.
+   ===================================================================== */
+:root{--rs-slate:#2D353A;--rs-orange:#FA942F;--rs-grey:#F4F4F4;--rs-cream:#F7F4EC;--rs-head:88px}
+
+/* ---------- header ---------- */
+.rs-head{position:fixed;inset:0 0 auto;z-index:90;color:#fff;transition:background .4s,box-shadow .4s,color .4s}
+.rs-head .row{width:min(1320px,100% - 48px);margin-inline:auto;height:var(--rs-head);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;transition:height .4s}
+.rs-head.solid,body.head-solid .rs-head{background:var(--rs-slate);box-shadow:0 10px 30px -22px rgba(0,0,0,.7)}
+.rs-head.solid .row{height:72px}
+.rs-logo{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.rs-logo img{height:40px;width:auto}
+.rs-logo .lt{display:flex;flex-direction:column;font-family:"Roboto Serif",Georgia,serif;font-stretch:62.5%;font-weight:500;text-transform:uppercase;line-height:1;white-space:nowrap}
+.rs-logo .lt b{font-weight:500;font-size:23px;letter-spacing:.02em}
+.rs-logo .lt small{margin-top:4px;font-size:14px;letter-spacing:.05em}
+.rs-nav{list-style:none;display:flex;justify-content:center;gap:clamp(18px,2.2vw,34px);margin:0;padding:0}
+.rs-nav a{position:relative;padding:6px 0;font-family:"Inter 18pt",Inter,Arial,sans-serif;font-size:14px;font-weight:500;letter-spacing:.02em;color:inherit;text-decoration:none;white-space:nowrap}
+.rs-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rs-orange);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.rs-nav a:hover::after,.rs-nav a[aria-current]::after{transform:none}
+.rs-nav a[aria-current]{color:var(--rs-orange)}
+.rs-cta{display:inline-flex;align-items:center;gap:8px;padding:11px 26px;border-radius:999px;border:1.5px solid currentColor;color:inherit;font-family:"Inter 18pt",Inter,Arial,sans-serif;font-size:14px;font-weight:500;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.rs-cta:hover{background:var(--rs-orange);border-color:var(--rs-orange);color:var(--rs-slate)}
+.rs-burger{display:none;width:44px;height:44px;background:none;border:0;color:inherit;cursor:pointer;place-items:center;padding:0}
+.rs-burger svg{width:24px;height:24px}
+.rs-drawer{position:fixed;inset:0;z-index:95;background:var(--rs-slate);color:var(--rs-grey);padding:20px 24px 32px;display:flex;flex-direction:column;transform:translateY(-100%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s;overflow-y:auto}
+.rs-drawer.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.rs-drawer .top{display:flex;justify-content:space-between;align-items:center}
+.rs-drawer .x{width:44px;height:44px;background:none;border:0;color:inherit;cursor:pointer;display:grid;place-items:center}
+.rs-drawer .x svg{width:22px;height:22px}
+.rs-drawer nav{margin-top:40px;display:grid}
+.rs-drawer nav a{font-family:"Roboto Serif",Georgia,serif;font-stretch:62.5%;font-weight:300;font-size:32px;line-height:1.3;color:inherit;text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(244,244,244,.14)}
+.rs-drawer nav a[aria-current]{color:var(--rs-orange)}
+.rs-drawer .rs-cta{margin-top:auto;justify-content:center;padding:15px}
+body.menu-open{overflow:hidden}
+
+/* ---------- newsletter (Contact and Journal) ---------- */
+.rs-news{background:var(--rs-cream);padding:clamp(64px,7vw,96px) 0;text-align:center}
+.rs-news .in{width:min(640px,100% - 48px);margin-inline:auto}
+.rs-news h2{font-family:"Roboto Serif",Georgia,serif;font-stretch:62.5%;font-weight:400;font-size:clamp(30px,3vw,40px);line-height:1.15;color:var(--rs-slate)}
+.rs-news p{margin-top:12px;font-size:16px;line-height:1.7;color:#5F686D}
+.rs-news form{display:flex;gap:10px;margin-top:28px}
+.rs-news input{flex:1;min-width:0;border:1px solid rgba(45,53,58,.2);border-radius:999px;padding:14px 22px;font-size:15px;background:#fff;color:var(--rs-slate)}
+.rs-news input:focus{outline:2px solid var(--rs-orange);outline-offset:2px}
+.rs-news button{border:0;border-radius:999px;background:var(--rs-slate);color:#fff;padding:0 28px;font-size:15px;font-weight:500;cursor:pointer;transition:background .3s,color .3s}
+.rs-news button:hover{background:var(--rs-orange);color:var(--rs-slate)}
+.rs-news .ok{display:none;margin-top:24px;font-family:"Roboto Serif",Georgia,serif;font-stretch:62.5%;font-size:24px;color:var(--rs-slate)}
+.rs-news form.done{display:none}
+.rs-news form.done+.ok{display:block}
+.rs-news .fine{font-size:13px;margin-top:14px}
+
+/* ---------- footer ---------- */
+.rs-foot{position:relative;background:var(--rs-slate);color:rgba(244,244,244,.78);font-size:15px;isolation:isolate;overflow:hidden}
+.rs-land{display:block;width:100%;height:clamp(70px,9vw,140px);background:var(--rs-foot-top,#fff);color:var(--rs-slate)}
+.rs-land svg{display:block;width:100%;height:100%}
+.rs-foot .fly{position:absolute;right:-60px;top:80px;width:min(560px,48vw);aspect-ratio:612/504;z-index:-1;opacity:.07;background:#fff;-webkit-mask:url(../img/monarch.png) center/contain no-repeat;mask:url(../img/monarch.png) center/contain no-repeat;transform:rotate(-12deg)}
+.rs-foot .in{width:min(1240px,100% - 48px);margin-inline:auto;padding:56px 0 0}
+.rs-foot .grid{display:grid;grid-template-columns:1.4fr repeat(4,minmax(0,1fr));gap:40px}
+.rs-foot .brand .rs-logo{color:#fff}
+.rs-foot .brand .rs-logo img{height:48px}
+.rs-foot .brand .rs-logo .lt b{font-size:27px}
+.rs-foot .brand .rs-logo .lt small{font-size:16px}
+.rs-foot .brand p{margin-top:22px;max-width:280px;font-size:14px;line-height:1.7}
+.rs-foot h4{position:relative;margin:0 0 22px;padding-bottom:14px;font-family:"Inter 18pt",Inter,Arial,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.rs-foot h4::after{content:"";position:absolute;left:0;bottom:0;width:24px;height:2px;background:var(--rs-orange)}
+.rs-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.rs-foot a{color:inherit;text-decoration:none}
+.rs-foot a:hover{color:var(--rs-orange)}
+.rs-foot address{font-style:normal;line-height:1.6}
+.rs-soc{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.rs-soc a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(244,244,244,.25);display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s}
+.rs-soc a:hover{background:var(--rs-orange);border-color:var(--rs-orange);color:var(--rs-slate)}
+.rs-soc svg{width:15px;height:15px}
+.rs-foot .base{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;margin-top:64px;padding:26px 0 30px;border-top:1px solid rgba(244,244,244,.14);font-size:13px}
+.rs-foot .base .l{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center}
+.rs-foot .marks{display:flex;align-items:center;gap:14px}
+.rs-foot .marks img{height:38px;width:auto;border-radius:3px}
+.rs-mini{background:var(--rs-slate);color:rgba(244,244,244,.78);font-size:13.5px;padding:28px 0}
+.rs-mini .in{width:min(1240px,100% - 48px);margin-inline:auto;display:flex;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+.rs-mini a{color:inherit;text-decoration:none}
+.rs-mini a:hover{color:var(--rs-orange)}
+.rs-mini .l{display:flex;gap:12px 24px;flex-wrap:wrap}
+
+@media (max-width:1100px){.rs-nav{gap:16px}.rs-nav a{font-size:13px}.rs-foot .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.rs-foot .brand{grid-column:1/-1}}
+@media (max-width:960px){.rs-nav,.rs-head .row>.rs-cta{display:none}.rs-burger{display:grid}.rs-head .row{grid-template-columns:auto 1fr auto}.rs-head .row .rs-logo{justify-self:start}}
+@media (max-width:600px){
+  :root{--rs-head:68px}
+  .rs-head .row{width:calc(100% - 32px);gap:12px}
+  .rs-head.solid .row{height:60px}
+  .rs-logo img{height:30px}.rs-logo .lt b{font-size:18px}.rs-logo .lt small{font-size:11.5px;margin-top:3px}
+  .rs-foot .grid{grid-template-columns:1fr 1fr;gap:36px 20px}
+  .rs-foot .grid>div:last-child{grid-column:1/-1}
+  .rs-news form{flex-direction:column}.rs-news button{padding:14px}
+}

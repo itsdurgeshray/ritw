@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Philosophy | Retreats in the Wild</title>
+<meta name="description" content="The Retreats in the Wild philosophy: seven truths that guide every journey we hold.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wdth,wght@0,8..144,50..150,200..500;1,8..144,50..150,200..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ritw.css">
+<link rel="stylesheet" href="css/ritw-shell.css">
+<style>
+body{--rs-foot-bg:var(--grey)}
+/* opening quote: rules above and below, attribution, one line beneath */
+.oq{background:var(--white);padding:clamp(72px,7vw,104px) 0}
+.oq .in{width:min(860px,100% - 48px);margin-inline:auto;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:clamp(48px,5vw,72px) 0}
+.oq .rule{display:block;width:34px;height:2px;margin:0 auto;background:var(--orange)}
+.oq blockquote{margin-top:28px;font-family:var(--display);font-weight:300;font-size:clamp(32px,3.4vw,48px);line-height:1.2;color:var(--slate);text-wrap:balance}
+.oq cite{display:block;margin-top:20px;font-size:12px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.oq p{margin:26px auto 0;max-width:600px;font-size:16px;line-height:1.75;color:var(--muted)}
+/* the seven truths: icon, pill, rule, title, text. Equal weight for every truth. */
+.truth{position:relative;padding:clamp(88px,9vw,128px) 0;text-align:center;overflow:hidden}
+.truth:nth-of-type(odd){background:var(--white)}
+.truth:nth-of-type(even){background:var(--grey)}
+.truth .in{width:min(720px,100% - 48px);margin-inline:auto;position:relative;z-index:1}
+.truth .ic{width:88px;height:88px;margin:0 auto;background:transparent;border-color:rgba(45,53,58,.18);color:var(--slate)}
+.truth .ic svg{width:40px;height:40px}
+.truth .ey{margin-top:22px}
+.truth .rule{display:block;width:34px;height:2px;margin:18px auto 0;background:var(--orange)}
+.truth h2{margin-top:18px;font-family:var(--display);font-weight:400;font-size:clamp(38px,4vw,58px);line-height:1.06;color:var(--slate);text-wrap:balance}
+.truth p{margin:24px auto 0;font-size:17px;line-height:1.85;color:#4A5357;text-wrap:pretty}
+.truth .tlink{display:inline-block;margin-top:30px}
+/* magazine touch: two small photos float at the sides of each truth */
+.truth .f{position:absolute;width:clamp(120px,11vw,170px);aspect-ratio:4/5;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -30px rgba(0,0,0,.5)}
+.truth .f img{width:100%;height:100%;object-fit:cover}
+.truth .f.a{left:max(24px,calc((100% - 1240px) / 2));top:18%}
+.truth .f.b{right:max(24px,calc((100% - 1240px) / 2));bottom:16%}
+/* closing quote: rounded card, background image with overlay */
+.cq{padding:clamp(56px,6vw,96px) 0;background:var(--white)}
+.cq .card{position:relative;isolation:isolate;overflow:hidden;width:min(1240px,100% - 48px);margin-inline:auto;border-radius:22px;padding:clamp(72px,8vw,120px) 24px;text-align:center;color:var(--cream)}
+.cq .card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.cq .card::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(30,35,38,.58)}
+.cq .fly{background:var(--cream)}
+.cq blockquote{margin:24px auto 0;max-width:900px;font-family:var(--display);font-weight:300;font-size:clamp(28px,3vw,44px);line-height:1.25;text-wrap:balance}
+.cq cite{display:block;margin-top:18px;font-size:13px;letter-spacing:.06em;color:rgba(247,244,236,.75)}
+/* every retreat holds one teaching: four columns with rules between */
+.teach{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:48px}
+.teach a{display:block;padding:28px 24px 34px;text-decoration:none;color:inherit;transition:background .4s}
+.teach a+a{border-left:1px solid var(--line)}
+.teach a:hover{background:var(--white)}
+.teach .num{display:block;font-family:var(--display);font-weight:200;font-size:44px;line-height:1;color:#B9BDBF}
+.teach figure{margin-top:18px;aspect-ratio:4/3;border-radius:8px;overflow:hidden}
+.teach figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.teach a:hover figure img{transform:scale(1.05)}
+.teach h3{margin-top:20px;font-family:var(--display);font-weight:400;font-size:26px;line-height:1.15}
+.teach p{margin-top:6px;font-size:15px;color:var(--muted)}
+.teach a:hover .num{color:var(--orange)}
+.lead-q{margin:10px auto 0;font-family:var(--display);font-weight:300;font-style:italic;font-size:20px;color:var(--orange-deep)}
+@media (max-width:1100px){.truth .f{display:none}}
+@media (max-width:1024px){.teach{grid-template-columns:repeat(2,minmax(0,1fr))}.teach a:nth-child(3){border-left:0}.teach a:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:600px){.teach{grid-template-columns:1fr}.teach a+a{border-left:0;border-top:1px solid var(--line)}.truth p{font-size:16px}}
+</style>
+</head>
+<body data-page="philosophy">
+<div data-ritw="header"></div>
+<main id="main">
+
+<!-- ================= 1 HERO: the leopard with a monarch butterfly ================= -->
+<section class="phero tall">
+  <img src="img/truths-leopard.jpg" alt="A leopard watching a monarch butterfly" width="2400" height="1350" style="object-position:72% 42%">
+  <div class="in rv">
+    <p class="ey">Our philosophy</p>
+    <h1>The Retreats in the Wild Philosophy</h1>
+    <p class="sub">Seven truths that guide every journey we hold.</p>
+    <!-- The Philosophy deck, as linked in the RITW References document. Swap for the PDF download when it is hosted. -->
+    <div class="btns"><a class="btn btn-o btn-lg" href="https://docs.google.com/presentation/d/15aSUlWh0oJ8TDfOozbkFyFMffLKv1_Ox/edit?rtpof=true" target="_blank" rel="noopener">Download the philosophy<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
+  </div>
+  <!-- [CONFIRM] photographer of the leopard and monarch image -->
+  <p class="credit">Photograph by Photographer Name</p>
+</section>
+
+<!-- ================= 2 OPENING QUOTE ================= -->
+<section class="oq" aria-label="Opening quote">
+  <div class="in rv">
+    <span class="rule" aria-hidden="true"></span>
+    <blockquote>“Nature remembers what humanity has forgotten.”</blockquote>
+    <cite>Tinolla Rodgers</cite>
+    <p>Retreats in the Wild was born in the wild, in a season of love and loss, and everything we offer is something we have first lived ourselves. Seven truths guide every journey we hold.</p>
+  </div>
+</section>
+
+<!-- ================= 3 to 9 THE SEVEN TRUTHS (exact copy from the Philosophy deck) ================= -->
+<div id="truths">
+<section class="truth" aria-labelledby="t1">
+  <figure class="f a rv" aria-hidden="true"><img src="img/hero-elephant.jpg" alt="" loading="lazy" style="object-position:62% 50%"></figure>
+  <figure class="f b rv" aria-hidden="true"><img src="img/lake-mats.jpg" alt="" loading="lazy"></figure>
+  <div class="in rv">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 36V20"/><circle cx="20" cy="13" r="9"/><path d="M20 26l-5-4M20 22l5-4"/><path d="M13 36h14"/></svg></span>
+    <p class="ey">Truth One</p><span class="rule" aria-hidden="true"></span>
+    <h2 id="t1">Nature Is the Teacher</h2>
+    <p>We do not bring nature into a programme. We bring people into nature and let it do what it has always done. Wherever in the world we gather, the land leads: the floodplains of Nambwa at dawn, the rice terraces and temples of Bali, the sacred rivers of India, the temples along the Nile in Egypt, the mist lifting from Machu Picchu and the long green miles of the Camino. Each place teaches something no room ever could.</p>
+  </div>
+</section>
+<section class="truth" aria-labelledby="t2">
+  <figure class="f a rv" aria-hidden="true"><img src="img/p-builder.jpg" alt="" loading="lazy"></figure>
+  <figure class="f b rv" aria-hidden="true"><img src="img/corporate.jpg" alt="" loading="lazy"></figure>
+  <div class="in rv">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><path d="M8 14c4-3 8-3 12 0s8 3 12 0"/><path d="M8 21c4-3 8-3 12 0s8 3 12 0"/><path d="M8 28c4-3 8-3 12 0s8 3 12 0"/></svg></span>
+    <p class="ey">Truth Two</p><span class="rule" aria-hidden="true"></span>
+    <h2 id="t2">Real Over Polished</h2>
+    <p>Our true nature is nature, and nothing in nature pretends. A river does not perform and a tree does not try to be something else; everything simply is. Stop trying to become something, and put your attention on what is already free. There is nothing to perform here and no one to impress. Our facilitators teach only what they have walked through themselves, and they arrive as they are, so that you can rediscover who you are beneath the conditioning and the stories.</p>
+  </div>
+</section>
+<section class="truth" aria-labelledby="t3">
+  <figure class="f a rv" aria-hidden="true"><img src="img/p-seeker.jpg" alt="" loading="lazy"></figure>
+  <figure class="f b rv" aria-hidden="true"><img src="img/dance.jpg" alt="" loading="lazy"></figure>
+  <div class="in rv">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 32V20M26 32V18"/><path d="M14 20c-5 0-7-4-7-7 4 0 7 3 7 7Zm0 0c4-1 6-4 6-7-4 0-6 3-6 7Z"/><path d="M26 18c-5 0-7-4-7-7 4 0 7 3 7 7Zm0 0c4-1 6-4 6-7-4 0-6 3-6 7Z"/><path d="M9 32h22"/></svg></span>
+    <p class="ey">Truth Three</p><span class="rule" aria-hidden="true"></span>
+    <h2 id="t3">We Grow Together</h2>
+    <p>The teacher and the student make the teaching. We have learned that the one who holds the space often learns the most. You arrive carrying a story, a question and a courage of your own, and in holding you we are opened too. Our facilitators do not stand at the front of the room. They sit in the circle, listening as deeply as they speak, and they leave each retreat changed by the very people they came to serve. A moment arises when the barriers dissolve, and we recognise the shared essence in one another.</p>
+  </div>
+</section>
+</div>
+
+<!-- photo break after Truth Three: full width, no text -->
+<img class="pbreak" src="img/hero-elephant.jpg" alt="An elephant at the water’s edge as the sun sets over Bwabwata" width="1536" height="1024" loading="lazy" style="object-position:62% 55%">
+
+<div id="truths-2">
+<section class="truth" aria-labelledby="t4">
+  <figure class="f a rv" aria-hidden="true"><img src="img/sijwa.jpg" alt="" loading="lazy"></figure>
+  <figure class="f b rv" aria-hidden="true"><img src="img/feminine-edge.jpg" alt="" loading="lazy"></figure>
+  <div class="in rv">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h26c0 8-6 14-13 14S7 23 7 15Z"/><path d="M14 33h12"/><path d="M15 15l3 5-2 4 4 3" stroke="#FA942F" stroke-width="2"/><path d="M27 15l-2 4 3 3" stroke="#FA942F" stroke-width="2"/></svg></span>
+    <p class="ey">Truth Four</p><span class="rule" aria-hidden="true"></span>
+    <h2 id="t4">Every Story Becomes Gold</h2>
+    <p>Retreats in the Wild was born in grief, yet we never ask you to arrive broken or whole. You may come carrying a wound, a question, a longing or simply a call. Every path is personal: listen to your own truth, and we will honour it. We hold a space where it is safe to be vulnerable, with no judgement and no pressure to open up or to be anything other than who you are. Like Kintsugi, where broken pottery is mended with gold, we believe every part of your story can become the most beautiful part of who you are.</p>
+  </div>
+</section>
+<section class="truth" aria-labelledby="t5">
+  <figure class="f a rv" aria-hidden="true"><img src="img/p-reclaimer.jpg" alt="" loading="lazy"></figure>
+  <figure class="f b rv" aria-hidden="true"><img src="img/r-wildwoman.jpg" alt="" loading="lazy" style="object-position:30% 50%"></figure>
+  <div class="in rv">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v18"/><path d="M20 18c-2-6-7-9-12-8 0 6 4 10 12 8Z"/><path d="M20 18c2-6 7-9 12-8 0 6-4 10-12 8Z"/><path d="M20 21c-2 4-6 7-10 6 1-4 5-7 10-6Z"/><path d="M20 21c2 4 6 7 10 6-1-4-5-7-10-6Z"/><path d="M18 9l2 3 2-3"/></svg></span>
+    <p class="ey">Truth Five</p><span class="rule" aria-hidden="true"></span>
+    <h2 id="t5">Change in Its Own Time</h2>
+    <p>The African monarch does not hurry its becoming, and neither do we. We engage from our souls, we make an impact, and we do it calmly, trusting that what is ready to change will change. And not all change comes through tears. Much of it comes through laughter, adventure, spontaneous moments and celebrating life together.</p>
+  </div>
+</section>
+<section class="truth" aria-labelledby="t6">
+  <figure class="f a rv" aria-hidden="true"><img src="img/bush-walk.jpg" alt="" loading="lazy"></figure>
+  <figure class="f b rv" aria-hidden="true"><img src="img/group-taj.jpg" alt="" loading="lazy"></figure>
+  <div class="in rv">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="13" r="4"/><path d="M14 24c1-3 3-5 6-5s5 2 6 5"/><path d="M7 21c2 7 7 11 13 11s11-4 13-11"/></svg></span>
+    <p class="ey">Truth Six</p><span class="rule" aria-hidden="true"></span>
+    <h2 id="t6">Held, Never Alone</h2>
+    <p>Most journeys begin with an itinerary. Ours begins with people. From the very first conversation, you are placed into human hands: the one who listens before they ever sell, the letter that personally invites you in, the concierge who carries every detail, and the Retreat Angel who walks beside you until the moment you arrive. You are known before you land, and the holding does not end when you go home. Each group stays connected in its own WhatsApp circle, sharing and supporting one another long after the retreat, still part of the Retreats in the Wild family.</p>
+  </div>
+</section>
+<section class="truth" aria-labelledby="t7">
+  <figure class="f a rv" aria-hidden="true"><img src="img/nambwa-lodge.jpg" alt="" loading="lazy"></figure>
+  <figure class="f b rv" aria-hidden="true"><img src="img/p-pilgrim.jpg" alt="" loading="lazy"></figure>
+  <div class="in rv">
+    <span class="ic" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="20" cy="20" r="2.5" fill="currentColor" stroke="none"/><circle cx="20" cy="20" r="7"/><circle cx="20" cy="20" r="11.5"/><circle cx="20" cy="20" r="16" opacity=".5"/></svg></span>
+    <p class="ey">Truth Seven</p><span class="rule" aria-hidden="true"></span>
+    <h2 id="t7">A Circle Wider Than Us</h2>
+    <p>Strangers arrive and leave as soul family, and the circle reaches further still. Wherever in the world a retreat takes place, its roots run home to a remote, rural corner of Namibia on the edge of Bwabwata National Park, where the community who lives beside the wild shares in what every journey gives. Twelve per cent of every booking goes to the local conservancies and communities bordering Nambwa. As you receive, so too do conservation and community. Your journey becomes part of theirs, and you leave an impact far beyond the retreat itself.</p>
+    <a class="tlink" href="about.html">Why Nambwa →</a>
+  </div>
+</section>
+</div>
+
+<!-- ================= 10 CLOSING QUOTE: background image with overlay ================= -->
+<section class="cq" aria-label="Closing quote">
+  <div class="card rv">
+    <img src="img/p-reclaimer.jpg" alt="" width="1080" height="720" loading="lazy" style="object-position:50% 60%">
+    <span class="fly" aria-hidden="true"></span>
+    <blockquote>“Your soul will always whisper your truth back to you. Silence it, and one day the whisper becomes a roar.”</blockquote>
+    <!-- [attribution to confirm] -->
+    <cite>Attribution to confirm</cite>
+  </div>
+</section>
+
+<!-- ================= 11 EVERY RETREAT HOLDS ONE TEACHING ================= -->
+<section class="section bg-grey" aria-labelledby="teach-h">
+  <div class="wrap">
+    <div class="center">
+      <p class="ey rv">One retreat, one teaching</p>
+      <h2 class="sh rv" id="teach-h">Every Retreat Holds One Teaching</h2>
+      <p class="lede-c rv">Each retreat is built around a single teaching.</p>
+      <p class="lead-q rv">“Let your purpose be louder than your distractions.”</p>
+    </div>
+    <div class="teach rv">
+      <a href="calendar.html#wild-woman"><span class="num">01</span><figure><img src="img/r-wildwoman.jpg" alt="" loading="lazy" style="object-position:30% 50%"></figure><h3>Wild Woman</h3><p>Step into your greatest becoming</p></a>
+      <a href="calendar.html#untamed-men"><span class="num">02</span><figure><img src="img/r-untamed.jpg" alt="" loading="lazy" style="object-position:72% 50%"></figure><h3>Untamed Men</h3><p>The seven I AM principles</p></a>
+      <a href="calendar.html#business-mastery"><span class="num">03</span><figure><img src="img/r-business.jpg" alt="" loading="lazy"></figure><h3>Business Mastery</h3><p>The art of scaling</p></a>
+      <!-- [CONFIRM] Kintsugi retreat page URL and a photo from a journey that has run -->
+      <a href="calendar.html#kintsugi"><span class="num">04</span><figure><img src="img/p-seeker.jpg" alt="" loading="lazy"></figure><h3>Kintsugi</h3><p>The Japanese art of golden repair</p></a>
+    </div>
+    <p class="more rv"><a class="btn btn-fill" href="calendar.html">Explore every teaching</a></p>
+  </div>
+</section>
+
+<!-- ================= 12 FIND YOUR CIRCLE ================= -->
+<section class="ctacard" aria-labelledby="cta-h">
+  <div class="card rv">
+    <img src="img/p-seeker.jpg" alt="" width="1080" height="720" loading="lazy">
+    <div>
+      <p class="ey">Not sure yet?</p>
+      <h2 id="cta-h">Find Your Circle</h2>
+      <p class="line">Not sure which retreat is yours? Talk to us first, there’s no pressure to book.</p>
+      <div class="btns"><a class="btn btn-fill" href="calendar.html">Find your retreat</a><a class="btn btn-w" href="contact.html">Talk to us</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div data-ritw="footer"></div>
+<script src="js/ritw-shell.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

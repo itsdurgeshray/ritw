@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retreats in the Wild | African Monarch Journeys</title>
+<meta name="description" content="Not a break. A shift. Small, facilitator-led journeys in the world’s most meaningful wild places, from our lodge in Bwabwata National Park, Namibia, to India, Bali, Egypt, Peru and Spain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,200..500&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   Retreats in the Wild · built on the africanmonarchjourneys.com system
+   Roboto Serif (Google Fonts, width 62.5 = ExtraCondensed) : headings, quotes   (Elementor Global Font: Primary)
+   Inter 18pt                        : body, labels, buttons (Global Font: Text)
+   Fonts are the theme's own files (picostrap5-child-base/fonts)
+   ===================================================================== */
+@font-face{font-family:"Inter 18pt";src:url("fonts/Inter18pt-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter 18pt";src:url("fonts/Inter18pt-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter 18pt";src:url("fonts/Inter18pt-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{
+  /* AMJ palette, read from the live site */
+  --slate:#2D353A; --ink:#212121; --grey:#F4F4F4; --cream:#F7F4EC; --sand:#EDE7D9; --olive:#415030; --white:#FFFFFF;
+  --orange:#FA942F; --orange-deep:#D9761A;
+  --muted:#5F686D; --line:rgba(45,53,58,.14); --line-dark:rgba(244,244,244,.16); --on-dark:rgba(244,244,244,.78);
+  --display:"Roboto Serif",Georgia,serif;
+  --sans:"Inter 18pt","Inter",Arial,sans-serif;
+  --wrap:1240px; --r:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-stretch:62.5%;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--slate);background:var(--grey);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+i,em,address,blockquote,cite{font-style:normal}
+.wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+.narrow{width:min(860px,100% - 48px);margin-inline:auto}
+.center{text-align:center}
+.section{padding:clamp(96px,10vw,140px) 0}
+
+/* headline language: light, condensed serif with a short orange rule */
+.sh{font-family:var(--display);font-weight:300;font-size:clamp(36px,4vw,48px);line-height:1.1;letter-spacing:.005em;text-wrap:balance;color:var(--slate)}
+.on-dark .sh{color:var(--grey)}
+.divider{width:44px;height:2px;background:var(--orange);margin:22px auto 0}
+.divider i{display:none}
+.subline{margin-top:18px;font-family:var(--display);font-weight:300;font-size:22px;color:var(--muted)}
+.on-dark .subline{color:var(--on-dark)}
+.label{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* buttons, as the AMJ site: hairline outline, 5px corners, Inter 14 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--sans);font-size:14px;font-weight:500;line-height:1.2;letter-spacing:.02em;text-align:center;padding:14px 32px;border-radius:5px;border:1px solid var(--slate);background:transparent;color:var(--slate);text-decoration:none;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn:hover{background:var(--slate);color:var(--grey)}
+.btn-fill{background:var(--slate);color:var(--grey)}
+.btn-fill:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn-w{border-color:var(--grey);color:var(--grey)}
+.btn-w:hover{background:var(--grey);color:var(--slate)}
+.btn-o{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.btn-o:hover{background:var(--orange-deep);border-color:var(--orange-deep);color:var(--ink)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.tlink{font-size:15px;font-weight:500;color:inherit;text-decoration:none;border-bottom:1px solid var(--orange);padding-bottom:3px;transition:color .3s}
+.tlink:hover{color:var(--orange-deep)}
+.on-dark .tlink:hover{color:var(--orange)}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+/* ---------- header (transparent over hero, orange once scrolled, as AMJ) ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;padding:24px 0;transition:background .4s,padding .4s}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.nav .logo img{height:42px;width:auto}
+.nav .right{display:flex;align-items:center;gap:28px}
+.nav .talk{font-family:var(--display);font-size:20px;color:var(--grey);text-decoration:none}
+.nav .btn{padding:10px 30px;border-width:2px;border-color:var(--grey);color:var(--grey)}
+.nav .btn:hover{background:var(--grey);color:var(--slate)}
+.nav.solid{background:var(--orange);padding:12px 0}
+
+/* ---------- 1 hero ---------- */
+.hero{position:relative;min-height:clamp(680px,100svh,980px);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--grey);isolation:isolate;overflow:hidden;background:var(--slate)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2;animation:drift 32s ease-in-out infinite alternate}
+@keyframes drift{to{transform:scale(1.06)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 55%,rgba(20,24,26,.55) 0%,rgba(20,24,26,.25) 60%,rgba(20,24,26,.1) 100%),linear-gradient(0deg,rgba(20,24,26,.6) 0%,transparent 35%)}
+.hero-copy{max-width:900px;padding-top:60px;margin-inline:auto}
+.hero h1{font-family:var(--display);font-weight:300;font-size:clamp(54px,7vw,96px);line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 span{display:block}
+.hero .sub{margin:26px auto 0;font-family:var(--display);font-weight:300;font-size:clamp(21px,1.9vw,26px);line-height:1.45;color:rgba(244,244,244,.92);max-width:660px}
+.hero .btns{margin-top:40px;justify-content:center;align-items:center;gap:30px}
+.hero .tlink{color:var(--grey)}
+
+/* ---------- 2 impact ---------- */
+.impact{background:var(--grey)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-top:64px}
+.stat{padding:0 22px}
+.stat + .stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-weight:300;font-size:clamp(48px,4.8vw,68px);line-height:1;color:var(--slate)}
+.stat span{display:block;margin:16px auto 0;max-width:240px;font-size:15px;line-height:1.6;color:var(--muted)}
+.impact .more{margin-top:56px}
+
+/* ---------- 3 philosophy ---------- */
+.philo-s{background:var(--cream)}
+.credo{max-width:920px;margin:52px auto 0;font-family:var(--display);font-weight:300;font-size:clamp(25px,2.5vw,34px);line-height:1.42;color:var(--slate)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);max-width:880px;margin:64px auto 56px;border-top:1px solid var(--line)}
+.three>div{padding:32px 10px 0}
+.three>div+div{border-left:1px solid var(--line)}
+.three .num{font-family:var(--display);font-size:17px;color:var(--orange-deep);letter-spacing:.12em}
+.three h3{font-family:var(--display);font-weight:300;font-size:clamp(28px,2.6vw,36px);color:var(--slate);margin-top:6px}
+
+/* ---------- 4 passages ---------- */
+.passages{background:var(--slate);color:var(--grey)}
+.panels{display:flex;gap:10px;height:clamp(500px,64vh,640px);margin-top:64px}
+.panel{position:relative;flex:1;min-width:0;border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--grey);transition:flex 1.1s cubic-bezier(.2,.7,.2,1)}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,24,26,.9) 0%,rgba(20,24,26,.25) 50%,rgba(20,24,26,.05) 100%)}
+.panel .vt{position:absolute;left:50%;bottom:32px;z-index:1;writing-mode:vertical-rl;transform:translateX(-50%) rotate(180deg);font-family:var(--display);font-weight:300;font-size:26px;white-space:nowrap;transition:opacity .3s}
+.panel .txt{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:34px 32px;opacity:0;transition:opacity .5s .25s}
+.panel h3{font-family:var(--display);font-weight:300;font-size:clamp(30px,2.6vw,38px);line-height:1.05}
+.panel p{margin-top:12px;font-family:var(--display);font-weight:300;font-size:21px;line-height:1.4;color:rgba(244,244,244,.86);max-width:340px}
+.panel .go{display:inline-block;margin-top:20px;font-size:14px;font-weight:500;border-bottom:1px solid var(--orange);padding-bottom:3px}
+.panels:not(:hover) .panel:first-child,.panel:hover{flex:2.8}
+.panels:not(:hover) .panel:first-child .txt,.panel:hover .txt{opacity:1}
+.panels:not(:hover) .panel:first-child .vt,.panel:hover .vt{opacity:0}
+.panel:hover img{transform:scale(1.05)}
+
+/* ---------- 5 places ---------- */
+.places{background:var(--grey)}
+.two{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;margin-top:64px}
+.nambwa-b{position:relative;border-radius:var(--r);overflow:hidden;min-height:540px;display:flex;align-items:flex-end;color:var(--grey);isolation:isolate}
+.nambwa-b>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.nambwa-b:hover>img{transform:scale(1.04)}
+.nambwa-b::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(20,24,26,.9) 0%,rgba(20,24,26,.55) 38%,rgba(20,24,26,0) 70%)}
+.nambwa-b .body{padding:clamp(32px,4vw,52px)}
+.nambwa-b h3,.intl-b h3{font-family:var(--display);font-weight:300;font-size:clamp(34px,3.2vw,44px);line-height:1.05}
+.nambwa-b .line{margin:12px 0 28px;font-family:var(--display);font-weight:300;font-size:22px;color:rgba(244,244,244,.9)}
+.intl-b{border-radius:var(--r);background:var(--olive);color:var(--grey);padding:clamp(32px,4vw,52px);display:flex;flex-direction:column}
+.dgrid{list-style:none;display:grid;grid-template-columns:1fr 1fr;margin:30px 0 34px;border-top:1px solid var(--line-dark);flex:1;align-content:start}
+.dgrid li{padding:18px 0;border-bottom:1px solid var(--line-dark);font-family:var(--display);font-weight:300;font-size:25px}
+.dgrid li:nth-child(odd){padding-right:14px}
+.dgrid li:nth-child(even){padding-left:18px;border-left:1px solid var(--line-dark)}
+.intl-b .btn,.nambwa-b .btn{align-self:flex-start}
+
+/* ---------- 6 in her words ---------- */
+.founder{background:var(--sand);padding:clamp(100px,11vw,150px) 0}
+.founder .por{width:132px;height:132px;margin:48px auto 0;border-radius:50%}
+.founder .q{margin-top:34px;font-family:var(--display);font-weight:300;font-size:clamp(30px,3.2vw,44px);line-height:1.25;color:var(--slate);text-wrap:balance}
+.founder cite{display:block;margin-top:30px;font-size:15px;font-weight:500;color:var(--muted)}
+
+/* ---------- 7 facilitators ---------- */
+.facil{background:var(--white)}
+.people{display:grid;grid-template-columns:repeat(3,1fr);margin-top:72px;border-top:1px solid var(--line)}
+.person{display:flex;flex-direction:column;align-items:center;text-align:center;padding:52px 24px 48px;border-bottom:1px solid var(--line)}
+.person:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.person img{width:min(200px,80%);height:auto;aspect-ratio:1;border-radius:50%;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.person:hover img{transform:scale(1.03)}
+.person .label{margin-top:28px}
+.person h3{font-family:var(--display);font-weight:300;font-size:32px;line-height:1.1;color:var(--slate);margin-top:8px}
+.person .cred{margin:8px 0 20px;font-size:15px;color:var(--muted);min-height:1.6em}
+.person .tlink{margin-top:auto}
+
+/* ---------- 8 upcoming retreats: agenda list ---------- */
+.cal{background:var(--cream)}
+.cal-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cal-head .sh{text-align:left}
+.cal-head .divider{margin:22px 0 0}
+.filters{display:flex;gap:6px;padding:4px;border:1px solid var(--line);border-radius:5px;background:var(--white)}
+.filters button{font-family:var(--sans);font-size:14px;font-weight:500;color:var(--muted);background:none;border:0;border-radius:3px;padding:10px 18px;cursor:pointer;transition:background .25s,color .25s}
+.filters button:hover{color:var(--slate)}
+.filters button[aria-pressed="true"]{background:var(--slate);color:var(--grey)}
+.events{list-style:none;margin-top:52px;border-top:1px solid var(--line)}
+.event{display:grid;grid-template-columns:150px 232px minmax(0,1fr) 210px;align-items:center;gap:0 40px;padding:30px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.event[hidden]{display:none}
+.ev-date .m{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep)}
+.ev-date .d{display:block;margin-top:8px;font-family:var(--display);font-weight:300;font-size:38px;line-height:1;color:var(--slate);white-space:nowrap}
+.ev-date .n{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+.ev-img{display:block;border-radius:var(--r);overflow:hidden;aspect-ratio:3/2}
+.ev-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.event:hover .ev-img img{transform:scale(1.06)}
+.ev-body h3{font-family:var(--display);font-weight:300;font-size:clamp(28px,2.4vw,34px);line-height:1.1}
+.ev-body h3 a{text-decoration:none;transition:color .3s}
+.ev-body h3 a:hover{color:var(--orange-deep)}
+.ev-body .place{display:flex;align-items:center;gap:7px;margin-top:10px;font-size:14px;font-weight:500;color:var(--slate)}
+.ev-body .place svg{width:15px;height:15px;flex:none;color:var(--orange-deep)}
+.ev-body .line{margin-top:10px;font-size:15px;line-height:1.6;color:var(--muted);max-width:540px}
+.ev-cta{justify-self:end;width:100%}
+.ev-cta .btn{width:100%}
+.cal .cta{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;margin-top:56px}
+
+/* ---------- 9 words from guests ---------- */
+.words{position:relative;isolation:isolate;color:var(--grey);padding:clamp(130px,15vw,200px) 0;overflow:hidden}
+.words>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.words::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(20,24,26,.6)}
+.words .q{margin-top:44px;font-family:var(--display);font-weight:300;font-size:clamp(32px,4vw,52px);line-height:1.2}
+.words cite{display:block;margin-top:32px;font-size:15px;font-weight:500;color:var(--grey)}
+.words .tlink{display:inline-block;margin-top:34px}
+
+/* ---------- 10 enquiry ---------- */
+.enquire{background:var(--olive)}
+.enq-card{display:grid;grid-template-columns:.85fr 1.15fr;border-radius:var(--r);overflow:hidden;background:var(--white)}
+.enq-card .side{position:relative;color:var(--grey);padding:clamp(36px,4vw,56px);display:flex;flex-direction:column;justify-content:flex-end;min-height:580px;isolation:isolate}
+.enq-card .side>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.enq-card .side::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(20,24,26,.88) 0%,rgba(20,24,26,.12) 60%)}
+.enq-card .side .who{display:flex;align-items:center;gap:16px}
+.enq-card .side .who img{width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 2px rgba(244,244,244,.85)}
+.enq-card .side .who b{display:block;font-family:var(--display);font-weight:300;font-size:26px;line-height:1.1}
+.enq-card .side .who span{font-size:14px;color:rgba(244,244,244,.8)}
+.enq-card .main{padding:clamp(36px,5vw,64px);max-width:600px}
+.enq-card .main .sh{font-size:clamp(30px,3vw,40px)}
+.form{display:grid;gap:26px;margin-top:36px}
+.fld label{display:block;margin-bottom:2px;font-size:13px;font-weight:500;color:var(--muted)}
+.fld input,.fld select{width:100%;font-family:var(--sans);font-size:17px;color:var(--slate);background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 0 10px;border-radius:0;appearance:none;-webkit-appearance:none;transition:border-color .3s}
+.fld select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232D353A' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center;padding-right:26px}
+.fld input::placeholder{color:rgba(45,53,58,.35)}
+.fld input:focus,.fld select:focus{outline:0;border-color:var(--orange)}
+.form .btn{justify-self:start;margin-top:6px}
+.sent{display:none;font-family:var(--display);font-weight:300;font-size:30px;color:var(--slate)}
+
+/* ---------- 11 journal ---------- */
+.journal{background:var(--grey)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px}
+.post{text-decoration:none;color:inherit;background:var(--white);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.post figure{aspect-ratio:4/3;overflow:hidden}
+.post img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.post:hover img{transform:scale(1.05)}
+.post .pb{padding:26px 28px 30px}
+.post h3{font-family:var(--display);font-weight:300;font-size:27px;line-height:1.15;color:var(--slate)}
+.post p{margin-top:10px;font-size:15px;color:var(--muted)}
+.journal .cta{text-align:center;margin-top:56px}
+
+/* ---------- 12 faq ---------- */
+.faq{background:var(--cream)}
+.acc{margin-top:58px;border-top:1px solid var(--line)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 4px;font-family:var(--display);font-weight:300;font-size:clamp(23px,2vw,27px);line-height:1.25;color:var(--slate)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--slate);transition:transform .35s,background .3s}
+.acc summary:hover i{background:var(--white)}
+.acc summary i svg{width:13px;height:13px}
+.acc details[open] summary i{transform:rotate(180deg)}
+.acc details p{padding:0 56px 26px 4px;font-size:16px;line-height:1.7;color:var(--muted)}
+.acc details p a{color:var(--slate);text-decoration-color:var(--orange);text-underline-offset:3px}
+.faq .cta{text-align:center;margin-top:48px}
+
+/* ---------- 13 footer ---------- */
+footer{background:var(--slate);color:var(--on-dark);padding:100px 0 44px;font-size:15px}
+.f-top{display:grid;grid-template-columns:1.4fr 1.2fr 1fr 1fr;gap:56px}
+footer h4{font-family:var(--display);font-weight:300;font-size:24px;color:var(--grey);margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:9px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--orange)}
+.news p{max-width:340px;line-height:1.6}
+.news form{display:flex;margin-top:22px;border-bottom:1px solid rgba(244,244,244,.3);max-width:360px}
+.news input{flex:1;min-width:0;background:transparent;border:0;color:var(--grey);font:inherit;padding:10px 0}
+.news input::placeholder{color:rgba(244,244,244,.5)}
+.news input:focus{outline:0}
+.news button{background:none;border:0;color:var(--orange);font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer}
+.trust{display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:80px;padding-top:40px;border-top:1px solid var(--line-dark)}
+.trust .logo img{height:44px;width:auto}
+.trust .marks{display:flex;align-items:center;gap:22px}
+.trust .marks img{height:44px;width:auto;border-radius:3px}
+
+/* reveal (off in ?figma) */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+body.figma .rv{opacity:1;transform:none;transition:none}
+body.figma *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}html{scroll-behavior:auto}}
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px){
+  .event{grid-template-columns:130px 200px minmax(0,1fr);grid-template-areas:"date img body" "date img cta";gap:0 32px;align-items:start}
+  .ev-date{grid-area:date;padding-top:4px} .ev-img{grid-area:img} .ev-body{grid-area:body} .ev-cta{grid-area:cta;justify-self:start;width:auto;margin-top:18px}
+  .ev-cta .btn{width:auto}
+}
+@media (max-width:1024px){
+  .stats{grid-template-columns:1fr 1fr;row-gap:48px}
+  .stat:nth-child(3){border-left:0}
+  .f-top{grid-template-columns:1fr 1fr}
+  .people{grid-template-columns:1fr 1fr}
+  .person:not(:nth-child(3n+1)){border-left:0}
+  .person:nth-child(even){border-left:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .two,.enq-card{grid-template-columns:1fr}
+  .nambwa-b{min-height:440px}
+  .enq-card .side{min-height:300px}
+  .three{grid-template-columns:1fr;margin:48px auto}
+  .three>div+div{border-left:0;border-top:1px solid var(--line)}
+  .three>div{padding:22px 0}
+  .panels{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-24px;padding-right:24px}
+  .panels::-webkit-scrollbar{display:none}
+  .panel,.panels:not(:hover) .panel:first-child,.panel:hover{flex:0 0 58%;aspect-ratio:3/4;scroll-snap-align:start}
+  .panel .txt{opacity:1!important}
+  .panel .vt{display:none}
+  .event{grid-template-columns:110px minmax(0,1fr);grid-template-areas:"img img" "date body" "date cta";gap:0 24px}
+  .ev-img{aspect-ratio:21/9;margin-bottom:22px}
+  .posts{gap:16px}
+  .post h3{font-size:23px}
+  .post .pb{padding:20px}
+}
+/* ---------- phone ---------- */
+@media (max-width:600px){
+  body{font-size:15.5px}
+  .wrap,.narrow{width:calc(100% - 32px)}
+  .section{padding:80px 0}
+  .nav{padding:16px 0}
+  .nav .logo img{height:30px}
+  .nav .talk{display:none}
+  .nav .btn{padding:8px 18px;font-size:13px}
+  .hero{min-height:clamp(640px,100svh,820px);align-items:flex-end}
+  .hero>img{object-position:72% 40%}
+  .hero::after{background:linear-gradient(0deg,rgba(20,24,26,.9) 0%,rgba(20,24,26,.55) 50%,rgba(20,24,26,.15) 100%)}
+  .hero-copy{padding:0 0 84px}
+  .hero h1{font-size:54px}
+  .hero .sub{font-size:20px}
+  .hero .btns{flex-direction:column;gap:22px}
+  .stats{grid-template-columns:1fr;row-gap:0;margin-top:44px}
+  .stat{border-left:0!important;padding:28px 0;border-top:1px solid var(--line)}
+  .stat:first-child{border-top:0;padding-top:0}
+  .stat b{font-size:48px}
+  .credo{font-size:24px}
+  .panels{margin-right:-16px;padding-right:16px;margin-top:46px}
+  .panel,.panels:not(:hover) .panel:first-child,.panel:hover{flex:0 0 82%}
+  .panel p{font-size:19px}
+  .dgrid li{font-size:21px}
+  .people{margin-top:52px}
+  .person{padding:36px 8px}
+  .person img{width:min(140px,86%)}
+  .person h3{font-size:24px}
+  .person .label{margin-top:20px;font-size:10px;letter-spacing:.08em}
+  .person .cred{font-size:14px}
+  .person .tlink{font-size:14px}
+  .cal-head{flex-direction:column;align-items:flex-start;gap:28px}
+  .filters{width:100%}
+  .filters button{flex:1;padding:10px 6px;font-size:13px}
+  .events{margin-top:36px}
+  .event{grid-template-columns:1fr;grid-template-areas:"img" "date" "body" "cta";padding:28px 0 32px}
+  .ev-img{aspect-ratio:16/9;margin-bottom:20px}
+  .ev-date{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:0;margin-bottom:12px}
+  .ev-date .d{order:-1;margin:0;font-size:30px}
+  .ev-date .n{margin:0}
+  .ev-date .n::before{content:"· ";color:var(--muted)}
+  .ev-cta,.ev-cta .btn{width:100%}
+  .cal .cta{flex-direction:column;gap:22px}
+  .words .q{font-size:30px}
+  .posts{grid-template-columns:1fr;gap:16px}
+  .post{display:grid;grid-template-columns:120px 1fr}
+  .post figure{aspect-ratio:auto;height:100%}
+  .post .pb{padding:18px}
+  .post h3{font-size:21px}
+  .post p{display:none}
+  .acc summary{font-size:21px;padding:20px 2px}
+  .acc details p{padding-right:0}
+  .f-top{grid-template-columns:1fr;gap:44px}
+  .form .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="https://africanmonarchjourneys.com/" aria-label="African Monarch Journeys"><img src="img/amj-logo.png" alt="African Monarch Journeys" width="350" height="67"></a>
+    <div class="right">
+      <a class="talk" href="#enquire">Talk to Rupali</a>
+      <a class="btn" href="#enquire">Enquire</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= 1 HERO ================= -->
+<section class="hero" id="top">
+  <img src="img/hero-elephant.jpg" alt="An elephant at the water’s edge as the sun sets over Bwabwata" width="1536" height="1024">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1><span>Not a break.</span><span>A shift.</span></h1>
+      <p class="sub">Small, facilitator-led journeys in the world’s most meaningful wild places, from our lodge in Bwabwata National Park, Namibia, to India, Bali, Egypt, Peru and Spain.</p>
+      <div class="btns">
+        <a class="btn btn-w" href="#passage">Find your journey</a>
+        <a class="tlink" href="#enquire">Talk to Rupali.</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 2 IMPACT STRIP: WHO WE HAVE HELD ================= -->
+<section class="section impact" id="held" aria-labelledby="held-h">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="sh rv" id="held-h">Who We Have Held</h2>
+      <div class="divider rv"><i></i></div>
+    </div>
+    <div class="stats">
+      <div class="stat rv"><b>200,000+</b><span>people reached through Brett Shuttleworth’s work.</span></div>
+      <div class="stat rv"><b>60+</b><span>retreats hosted together by Brett and Rupali Mahendra, 30+ of them in India.</span></div>
+      <div class="stat rv"><b>7</b><span>countries where our journeys run: Namibia, India, Indonesia, Egypt, Peru, Spain and South Africa.</span></div>
+      <div class="stat rv"><b>11</b><span>countries our past India guests have come from.</span></div>
+    </div>
+    <p class="center more rv"><a class="tlink" href="#facilitators">Meet the facilitators.</a></p>
+  </div>
+</section>
+
+<!-- ================= 3 WHAT A SHIFT MEANS HERE: PHILOSOPHY ================= -->
+<section class="section philo-s" aria-labelledby="philo-h">
+  <div class="wrap center">
+    <h2 class="sh rv" id="philo-h">What a Shift Means Here</h2>
+    <div class="divider rv"><i></i></div>
+    <blockquote class="credo rv">“Every journey is built from three things chosen for each other: a sacred wild place, a single teaching, and a facilitator who has lived it. We hold a shift in how you see your life, and we walk that passage with you from the first conversation to long after you return.”</blockquote>
+    <div class="three rv">
+      <div><span class="num">I</span><h3>Place</h3></div>
+      <div><span class="num">II</span><h3>Teaching</h3></div>
+      <div><span class="num">III</span><h3>Facilitator</h3></div>
+    </div>
+    <a class="btn rv" href="https://africanmonarchjourneys.com/about/">Read our approach</a>
+  </div>
+</section>
+
+<!-- ================= 4 FIND YOUR PASSAGE: BROWSE BY PURPOSE ================= -->
+<section class="section passages on-dark" id="passage" aria-labelledby="pass-h">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="sh rv" id="pass-h">Find Your Passage</h2>
+      <div class="divider rv"><i></i></div>
+      <p class="subline rv">Browse by purpose</p>
+    </div>
+    <div class="panels rv">
+      <a class="panel" href="https://africanmonarchjourneys.com/retreats/">
+        <img src="img/p-seeker.jpg" alt="Guests in a circle of yoga on the deck at Nambwa" width="1080" height="720">
+        <span class="vt" aria-hidden="true">Transformational Retreats</span>
+        <div class="txt"><h3>Transformational Retreats</h3><p>“Nothing is wrong, yet something is missing.”</p><span class="go">Explore.</span></div>
+      </a>
+      <a class="panel" href="https://africanmonarchjourneys.com/wild-woman-reclaim-your-inner-radiance/">
+        <img src="img/p-reclaimer.jpg" alt="A woman in a yoga pose silhouetted at dusk by the river" width="1080" height="720" style="object-position:52% 50%">
+        <span class="vt" aria-hidden="true">Retreats for Women</span>
+        <div class="txt"><h3>Retreats for Women</h3><p>“I did everything right and don’t recognise this life.”</p><span class="go">Explore.</span></div>
+      </a>
+      <a class="panel" href="https://africanmonarchjourneys.com/untamed-men-retreat/">
+        <img src="img/p-threshold.jpg" alt="Two men resting on the riverbank at Nambwa" width="1100" height="619" style="object-position:40% 50%">
+        <span class="vt" aria-hidden="true">Retreats for Men</span>
+        <div class="txt"><h3>Retreats for Men</h3><p>“Who am I without the title?”</p><span class="go">Explore.</span></div>
+      </a>
+      <a class="panel" href="https://africanmonarchjourneys.com/business-mastery/">
+        <img src="img/p-builder.jpg" alt="A group walking through open grassland" width="1080" height="720">
+        <span class="vt" aria-hidden="true">Retreats for Leaders</span>
+        <div class="txt"><h3>Retreats for Leaders</h3><p>“Growth has outrun me.”</p><span class="go">Explore.</span></div>
+      </a>
+      <a class="panel" href="https://africanmonarchjourneys.com/ignite-your-soul-india-retreat/">
+        <img src="img/p-pilgrim.jpg" alt="The Taj Mahal beyond its long reflecting pool" width="1100" height="619">
+        <span class="vt" aria-hidden="true">Pilgrimages</span>
+        <div class="txt"><h3>Pilgrimages</h3><p>“If not now, when?”</p><span class="go">Explore.</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 FIND YOUR PLACE: BROWSE BY LOCATION ================= -->
+<section class="section places" id="place" aria-labelledby="place-h">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="sh rv" id="place-h">Find Your Place</h2>
+      <div class="divider rv"><i></i></div>
+      <p class="subline rv">Browse by location</p>
+    </div>
+    <div class="two">
+      <article class="nambwa-b rv">
+        <img src="img/nambwa-lodge.jpg" alt="The deck and fire at Nambwa Tented Lodge at dusk" width="1080" height="720">
+        <div class="body">
+          <h3>Retreats in Nambwa</h3>
+          <p class="line">“Our lodge and our land. Custodians of Bwabwata.”</p>
+          <a class="btn btn-w" href="https://africanmonarchjourneys.com/retreats/">Explore Nambwa Retreats</a>
+        </div>
+      </article>
+      <article class="intl-b rv">
+        <h3>International Retreats</h3>
+        <ul class="dgrid"><li>India</li><li>Bali</li><li>Egypt</li><li>Peru</li><li>Spain</li><li>Durban</li></ul>
+        <a class="btn btn-w" href="https://africanmonarchjourneys.com/international-retreats/">Explore International Retreats</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 IN HER WORDS: FOUNDER QUOTE ================= -->
+<section class="founder center" aria-labelledby="her-h">
+  <div class="narrow rv">
+    <h2 class="sh" id="her-h">In Her Words</h2>
+    <div class="divider"><i></i></div>
+    <img class="por" src="img/c-tinolla.png" alt="Tinolla Rodgers" width="600" height="600">
+    <!-- PLACEHOLDER quote, written for layout only. Replace with Tinolla's approved wording. -->
+    <blockquote class="q">“The wild does not ask who you have been. It waits, patiently, until you remember who you are.”</blockquote>
+    <cite>Tinolla Rodgers, Founder, Retreats in the Wild.</cite>
+  </div>
+</section>
+
+<!-- ================= 7 THE PEOPLE HOLDING THE CIRCLE: MEET OUR FACILITATORS ================= -->
+<section class="section facil" id="facilitators" aria-labelledby="fac-h">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="sh rv" id="fac-h">The People Holding the Circle</h2>
+      <div class="divider rv"><i></i></div>
+      <p class="subline rv">Meet our facilitators</p>
+    </div>
+    <div class="people">
+      <article class="person rv"><img src="img/c-brett.png" alt="Brett Shuttleworth" width="600" height="600"><span class="label">Consciousness Pioneer</span><h3>Brett Shuttleworth</h3><p class="cred">30+ India retreats with Rupali.</p><a class="tlink" href="https://africanmonarchjourneys.com/retreat-facilitators/">Read their story.</a></article>
+      <article class="person rv"><img src="img/c-joe.png" alt="Joe van Niekerk" width="600" height="600"><span class="label">Former Springbok</span><h3>Joe van Niekerk</h3><p class="cred">50+ Tests.</p><a class="tlink" href="https://africanmonarchjourneys.com/retreat-facilitators/">Read their story.</a></article>
+      <article class="person rv"><img src="img/c-cobus.png" alt="Cobus Visser" width="600" height="600"><span class="label">Entrepreneur of the Year 2025</span><h3>Cobus Visser</h3><p class="cred">&nbsp;</p><a class="tlink" href="https://africanmonarchjourneys.com/retreat-facilitators/">Read their story.</a></article>
+      <article class="person rv"><img src="img/c-tinolla.png" alt="Tinolla Rodgers" width="600" height="600"><span class="label">Founder and Host</span><h3>Tinolla Rodgers</h3><p class="cred">30+ years in hospitality.</p><a class="tlink" href="https://africanmonarchjourneys.com/retreat-facilitators/">Read their story.</a></article>
+      <article class="person rv"><img src="img/c-rouxve.png" alt="Rouxvé" width="600" height="600"><span class="label">Priestess</span><h3>Rouxvé</h3><p class="cred">Wild Woman.</p><a class="tlink" href="https://africanmonarchjourneys.com/retreat-facilitators/">Read their story.</a></article>
+      <article class="person rv"><img src="img/c-rupali.png" alt="Rupali Mahendra" width="600" height="600"><span class="label">Devotional Guide and Retreats Angel</span><h3>Rupali Mahendra</h3><p class="cred">&nbsp;</p><a class="tlink" href="https://africanmonarchjourneys.com/retreat-facilitators/">Read their story.</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8 UPCOMING RETREATS: CALENDAR =================
+     Elementor: Loop Grid (Retreat post type, 1 column) with Taxonomy Filter (All / In Nambwa / International).
+     Row template: date block | image | title, place, one-line passage | button. -->
+<section class="section cal" id="calendar" aria-labelledby="cal-h">
+  <div class="wrap">
+    <div class="cal-head">
+      <div>
+        <h2 class="sh rv" id="cal-h">Upcoming Retreats</h2>
+        <div class="divider rv"><i></i></div>
+      </div>
+      <div class="filters rv" role="group" aria-label="Filter retreats by location">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="nambwa" aria-pressed="false">In Nambwa</button>
+        <button type="button" data-f="intl" aria-pressed="false">International</button>
+      </div>
+    </div>
+
+    <ol class="events">
+      <li class="event rv" data-where="intl">
+        <div class="ev-date"><span class="m">January 2027</span><span class="d">11 to 20</span><span class="n">10 days</span></div>
+        <a class="ev-img" href="https://africanmonarchjourneys.com/ignite-your-soul-india-retreat/" tabindex="-1" aria-hidden="true"><img src="img/r-india.jpg" alt="" width="1400" height="525" loading="lazy"></a>
+        <div class="ev-body"><h3><a href="https://africanmonarchjourneys.com/ignite-your-soul-india-retreat/">The Incredible India Pilgrimage</a></h3><p class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Agra, Rishikesh and the Himalayas</p><p class="line">Ten sacred days. A return to your true nature.</p></div>
+        <div class="ev-cta"><a class="btn" href="https://africanmonarchjourneys.com/ignite-your-soul-india-retreat/">Explore this Retreat.</a></div>
+      </li>
+      <li class="event rv" data-where="nambwa">
+        <div class="ev-date"><span class="m">February 2027</span><span class="d">19 to 24</span><span class="n">6 days</span></div>
+        <a class="ev-img" href="https://africanmonarchjourneys.com/untamed-men-retreat/" tabindex="-1" aria-hidden="true"><img src="img/r-untamed.jpg" alt="" width="1400" height="525" loading="lazy"></a>
+        <div class="ev-body"><h3><a href="https://africanmonarchjourneys.com/untamed-men-retreat/">Untamed Men</a></h3><p class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nambwa, Namibia</p><p class="line">This retreat isn’t about becoming someone different. It’s about coming home to the unstoppable force you already are.</p></div>
+        <div class="ev-cta"><a class="btn" href="https://africanmonarchjourneys.com/untamed-men-retreat/">Explore this Retreat.</a></div>
+      </li>
+      <li class="event rv" data-where="nambwa">
+        <div class="ev-date"><span class="m">March 2027</span><span class="d">12 to 17</span><span class="n">6 days</span></div>
+        <a class="ev-img" href="https://africanmonarchjourneys.com/business-mastery/" tabindex="-1" aria-hidden="true"><img src="img/r-business.jpg" alt="" width="1400" height="933" loading="lazy"></a>
+        <div class="ev-body"><h3><a href="https://africanmonarchjourneys.com/business-mastery/">Business Mastery</a></h3><p class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nambwa, Namibia</p><p class="line">Unlock the secrets to business mastery with a comprehensive five-day workshop in the Namibian wilderness.</p></div>
+        <div class="ev-cta"><a class="btn" href="https://africanmonarchjourneys.com/business-mastery/">Apply.</a></div>
+      </li>
+      <li class="event rv" data-where="nambwa">
+        <div class="ev-date"><span class="m">March 2027</span><span class="d">26 to 31</span><span class="n">6 days</span></div>
+        <a class="ev-img" href="https://africanmonarchjourneys.com/wild-woman-reclaim-your-inner-radiance/" tabindex="-1" aria-hidden="true"><img src="img/r-wildwoman.jpg" alt="" width="1400" height="525" loading="lazy" style="object-position:62% 50%"></a>
+        <div class="ev-body"><h3><a href="https://africanmonarchjourneys.com/wild-woman-reclaim-your-inner-radiance/">Wild Woman</a></h3><p class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Nambwa, Namibia</p><p class="line">A five-night initiatory journey through the wild heart of Namibia, inspired by the metamorphosis of the African Monarch butterfly.</p></div>
+        <div class="ev-cta"><a class="btn" href="https://africanmonarchjourneys.com/wild-woman-reclaim-your-inner-radiance/">Explore this Retreat.</a></div>
+      </li>
+      <li class="event rv" data-where="intl">
+        <div class="ev-date"><span class="m">May 2027</span><span class="d">18 to 28</span><span class="n">11 days</span></div>
+        <a class="ev-img" href="https://africanmonarchjourneys.com/a-pilgrimage-to-purpose-machu-picchu/" tabindex="-1" aria-hidden="true"><img src="img/r-peru.jpg" alt="" width="1400" height="947" loading="lazy"></a>
+        <div class="ev-body"><h3><a href="https://africanmonarchjourneys.com/a-pilgrimage-to-purpose-machu-picchu/">A Pilgrimage to Purpose</a></h3><p class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Machu Picchu, Peru</p><p class="line">Leave your old self behind and embark on a journey to deepen your awareness, awaken your inner power, and embrace a fuller life.</p></div>
+        <div class="ev-cta"><a class="btn" href="https://africanmonarchjourneys.com/a-pilgrimage-to-purpose-machu-picchu/">Explore this Retreat.</a></div>
+      </li>
+      <li class="event rv" data-where="intl">
+        <div class="ev-date"><span class="m">May to June 2027</span><span class="d">25 to 4</span><span class="n">11 days</span></div>
+        <a class="ev-img" href="https://africanmonarchjourneys.com/bali-retreat/" tabindex="-1" aria-hidden="true"><img src="img/r-bali.jpg" alt="" width="1400" height="525" loading="lazy"></a>
+        <div class="ev-body"><h3><a href="https://africanmonarchjourneys.com/bali-retreat/">Ignite Your Soul</a></h3><p class="place"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bali, Indonesia</p><p class="line">Leave your old self behind and embark on a journey to deepen your awareness, awaken your inner power, and embrace a fuller life.</p></div>
+        <div class="ev-cta"><a class="btn" href="https://africanmonarchjourneys.com/bali-retreat/">Explore this Retreat.</a></div>
+      </li>
+    </ol>
+
+    <div class="cta rv">
+      <a class="btn btn-fill" href="https://africanmonarchjourneys.com/retreats/">Explore All Retreats.</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 9 WORDS FROM GUESTS: TESTIMONIALS ================= -->
+<section class="words center on-dark" aria-labelledby="words-h">
+  <img src="img/lake-mats.jpg" alt="" width="1080" height="720">
+  <div class="narrow rv">
+    <h2 class="sh" id="words-h">Words From Guests</h2>
+    <div class="divider"><i></i></div>
+    <!-- Real quotes only, with permission. One approved so far; add two more for the slow rotating row. -->
+    <blockquote class="q">“This may be advertised as a 10-day retreat, but it is SO much more”</blockquote>
+    <cite>Ishanie Munn</cite>
+    <a class="tlink" href="https://africanmonarchjourneys.com/blog/">Read more stories.</a>
+  </div>
+</section>
+
+<!-- ================= 10 START A CONVERSATION: ENQUIRY FORM ================= -->
+<section class="section enquire" id="enquire" aria-labelledby="enq-h">
+  <div class="wrap">
+    <div class="enq-card rv">
+      <div class="side">
+        <img src="img/p-reclaimer.jpg" alt="" width="1080" height="720" style="object-position:55% 50%">
+        <div class="who"><img src="img/c-rupali.png" alt="Rupali Mahendra" width="600" height="600"><div><b>Rupali Mahendra</b><span>Start a Conversation</span></div></div>
+      </div>
+      <div class="main">
+        <h2 class="sh" id="enq-h">Tell us what is stirring. Rupali replies personally.</h2>
+        <div class="divider" style="margin-left:0"><i></i></div>
+        <!-- Elementor Pro Form: single column, five fields, button "Request a call." No payment on this page. -->
+        <form class="form" id="enq-form" novalidate>
+          <div class="fld"><label for="f-name">First name</label><input id="f-name" name="first_name" autocomplete="given-name" required></div>
+          <div class="fld"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="fld"><label for="f-wa">WhatsApp with country code</label><input id="f-wa" name="whatsapp" type="tel" autocomplete="tel" placeholder="+44 7700 900123" required></div>
+          <div class="fld"><label for="f-journey">Which journey</label>
+            <select id="f-journey" name="journey" required>
+              <option value="">Choose a journey</option>
+              <option>The Incredible India Pilgrimage</option><option>Untamed Men</option><option>Business Mastery</option><option>Wild Woman</option>
+              <option>A Pilgrimage to Purpose: Machu Picchu</option><option>Ignite Your Soul: Bali</option><option>Kintsugi</option><option>Camino Primitivo</option>
+              <option>Discover The Temple Within: Egypt</option><option>Awakening: Durban</option><option>Wild Eyes</option><option>Not sure yet</option>
+            </select></div>
+          <div class="fld"><label for="f-time">Best time to talk</label>
+            <select id="f-time" name="best_time" required><option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+          <button class="btn btn-fill" type="submit">Request a call.</button>
+          <p class="sent" role="status">Thank you. Rupali will be in touch.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 11 FROM THE JOURNAL: LATEST BLOGS ================= -->
+<section class="section journal" aria-labelledby="jr-h">
+  <div class="wrap">
+    <div class="center">
+      <h2 class="sh rv" id="jr-h">From the Journal</h2>
+      <div class="divider rv"><i></i></div>
+    </div>
+    <!-- Three most recent posts, starting with the two 2027 guides (swap in once published). Fix "more than fifty retreats" to 60+ in the posts. -->
+    <div class="posts">
+      <a class="post rv" href="https://africanmonarchjourneys.com/the-feminine-edge/"><figure><img src="img/feminine-edge.jpg" alt="A woman walking into golden grassland at dusk" width="1000" height="667" loading="lazy"></figure><div class="pb"><h3>The Feminine Edge</h3><p>Leave your old self behind and embark on a journey to deepen your awareness, awaken your inner power, and embrace a fuller life.</p></div></a>
+      <a class="post rv" href="https://africanmonarchjourneys.com/ultimate-breakthrough-experience/"><figure><img src="img/corporate.jpg" alt="Two people sitting by the river at sunset" width="1000" height="667" loading="lazy"></figure><div class="pb"><h3>Ultimate Breakthrough Experience</h3><p>Leave your old self behind and embark on a journey to deepen your awareness, awaken your inner power, and embrace a fuller life.</p></div></a>
+      <a class="post rv" href="https://africanmonarchjourneys.com/blog/"><figure><img src="img/bush-walk.jpg" alt="Guests on a guided bush walk" width="1000" height="667" loading="lazy"></figure><div class="pb"><h3>Why The African Wild Is The Most Honest Teacher</h3><p>Travelling to Africa is a bucket list item for many. Here are ways to make the most of your trip.</p></div></a>
+    </div>
+    <div class="cta rv"><a class="btn" href="https://africanmonarchjourneys.com/blog/">Read the journal.</a></div>
+  </div>
+</section>
+
+<!-- ================= 12 HONEST ANSWERS: FAQS ================= -->
+<section class="section faq" id="faq" aria-labelledby="faq-h">
+  <div class="narrow">
+    <div class="center">
+      <h2 class="sh rv" id="faq-h">Honest Answers</h2>
+      <div class="divider rv"><i></i></div>
+    </div>
+    <!-- Answers stay general, with links to journey pages. DRAFT wording for client approval. -->
+    <div class="acc rv">
+      <details><summary>Do I need experience?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>No. Every journey welcomes first-timers. See each <a href='#passage'>journey page</a> for what the days hold.</p></details>
+      <details><summary>Can I come alone?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Yes, and many guests do. The groups are small and you are held from the first conversation.</p></details>
+      <details><summary>What is included?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>It varies by journey. Each <a href='#calendar'>journey page</a> lists exactly what is included.</p></details>
+      <details><summary>Is it safe to travel alone?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Yes. Every transfer, stay and activity is arranged by our team. Each <a href='#calendar'>journey page</a> has the details.</p></details>
+      <details><summary>Do I need to be fit?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>No. You take part in as much as feels right. Each <a href='#passage'>journey page</a> describes the activities.</p></details>
+      <details><summary>Are payment plans available?<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></i></summary><p>Yes, on most journeys. Ask Rupali when you <a href='#enquire'>start a conversation</a>.</p></details>
+    </div>
+    <div class="cta rv"><a class="tlink" href="#enquire">Got more questions? Message our facilitators.</a></div>
+  </div>
+</section>
+
+<!-- ================= 13 FOOTER AND TRUST ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="news">
+        <h4>Newsletter</h4>
+        <p>If you’d like to keep in touch with our family and be the first to hear unique stories about the Sijwa Project and the Namibian wild, subscribe to our newsletter.</p>
+        <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you'"><input type="email" placeholder="Your email" aria-label="Email" required><button type="submit">Subscribe.</button></form>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+264811252122">+264 (0)81 125 2122</a></li>
+          <li><a href="mailto:reservations@africanmonarchjourneys.com">reservations@africanmonarchjourneys.com</a></li>
+          <li><address>Bougain Villas Mall, Unit 21, Sam Nujoma Avenue, Klein Windhoek, Namibia</address></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/africanmonarchjourneys/">Instagram</a></li>
+          <li><a href="https://www.facebook.com/africamonarchjourneys/">Facebook</a></li>
+          <li><a href="https://www.youtube.com/@AfricanMonarchJourneys">YouTube</a></li>
+          <li><a href="https://www.linkedin.com/company/african-monarch-journeys/">LinkedIn</a></li>
+          <li><a href="https://wa.me/264811252122">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://africanmonarchjourneys.com/web-policies/">Privacy</a></li>
+          <li><a href="https://africanmonarchjourneys.com/cancellation-policy/">Terms</a></li>
+          <li>African Monarch Journeys</li>
+        </ul>
+      </div>
+    </div>
+    <div class="trust">
+      <a class="logo" href="https://africanmonarchjourneys.com/"><img src="img/amj-logo.png" alt="African Monarch Journeys" width="350" height="67"></a>
+      <!-- Accreditation marks: UNESCO, ATTA, Carbonscored [CONFIRM current] -->
+      <div class="marks">
+        <a href="https://www.unesco.org/en/sustainable-development"><img src="img/unesco.jpg" alt="UNESCO Sustainable Travel Pledge" width="90" height="50"></a>
+        <a href="https://awards.atta.travel/winners-finalists-2024/"><img src="img/atta.jpg" alt="ATTA Awards 2024 Winner" width="59" height="50"></a>
+        <a href="https://carbonscored.com/"><img src="img/carbonscored.jpg" alt="Carbonscored" width="74" height="50"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ?figma : static import-safe mode */
+const q = new URLSearchParams(location.search);
+if (q.has("figma")) document.body.classList.add("figma");
+
+const nav = document.getElementById("nav");
+const onScroll = () => nav.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+if (!q.has("figma")) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+
+/* calendar filter */
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll(".event").forEach(ev => { ev.hidden = f !== "all" && ev.dataset.where !== f; ev.classList.add("in"); });
+}));
+
+document.getElementById("enq-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  for (const el of f.querySelectorAll("[required]")) {
+    if (!el.value.trim() || (el.type === "email" && !/^\S+@\S+\.\S+$/.test(el.value))) { el.focus(); el.style.borderColor = "#FA942F"; return; }
+  }
+  f.querySelectorAll(".fld,.btn").forEach(x => x.style.display = "none");
+  f.querySelector(".sent").style.display = "block";
+});
+</script>
+</body>
+</html>

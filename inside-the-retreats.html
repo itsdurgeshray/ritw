@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Retreats | Retreats in the Wild</title>
+<meta name="description" content="Everything that comes with your retreat, from where you sleep to how each day unfolds at Nambwa Tented Lodge.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wdth,wght@0,8..144,50..150,200..500;1,8..144,50..150,200..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ritw.css">
+<link rel="stylesheet" href="css/ritw-shell.css">
+<style>
+body{--rs-foot-bg:var(--grey)}
+/* 2 all retreats include: photo carousel with a label under each */
+.incl .cflow{--cf-w:300px;--cf-h:380px}
+.incl .slide{background:var(--slate)}
+.incl .slide b{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 18px;background:linear-gradient(0deg,rgba(20,24,26,.82),rgba(20,24,26,0));color:var(--cream);font-family:var(--display);font-weight:400;font-size:22px;text-align:center}
+.alsoinc{margin-top:36px;text-align:center;font-size:15px;color:var(--slate)}
+.alsoinc span{color:var(--muted)}
+.notinc{margin-top:6px;text-align:center;font-size:14px;font-style:italic;color:var(--muted)}
+/* 3 held: four cards, each with a round photo */
+.held{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.held article{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:30px 22px 32px;text-align:center}
+.held figure{width:120px;height:120px;margin:0 auto;border-radius:50%;overflow:hidden}
+.held img{width:100%;height:100%;object-fit:cover}
+.held h3{margin-top:20px;font-family:var(--display);font-weight:400;font-size:23px;line-height:1.2}
+.held p{margin-top:8px;font-size:15px;line-height:1.6;color:var(--muted)}
+/* 4 treetop suite: half photo with a small square map card inside, half text */
+.suite .pic{position:relative;aspect-ratio:5/4.3;border-radius:16px}
+.mapcard{position:absolute;left:22px;bottom:22px;width:clamp(150px,13vw,190px);background:var(--white);border-radius:10px;padding:8px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}
+.mapcard svg{display:block;width:100%;aspect-ratio:1;border-radius:6px}
+.mapcard span{display:block;padding:8px 2px 2px;text-align:center;font-size:12px;font-weight:600;color:var(--slate)}
+/* 5 meals: four tall cards with an arched photo */
+.meals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.meal{text-align:center}
+.meal figure{aspect-ratio:3/3.5;border-radius:999px 999px 10px 10px;overflow:hidden}
+.meal img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.meal:hover img{transform:scale(1.05)}
+.meal h3{margin-top:20px;font-family:var(--display);font-weight:400;font-size:23px}
+.meal p{margin:8px auto 0;max-width:250px;font-size:15px;line-height:1.6;color:var(--muted)}
+/* 6 days in the wild: carousel, a dark title bar on top of each photo */
+.days .cflow{--cf-w:560px;--cf-h:420px}
+.dslide .bar{position:absolute;left:0;right:0;top:0;padding:16px 20px;background:rgba(45,53,58,.92);color:var(--cream);text-align:center;z-index:1}
+.dslide .bar b{display:block;font-family:var(--display);font-weight:400;font-size:24px}
+.dslide .bar small{display:block;margin-top:2px;font-size:13px;color:rgba(247,244,236,.75)}
+/* 7 evenings: photo | two items | two stacked photos */
+.eves{display:grid;grid-template-columns:1fr 1.25fr 1fr;min-height:560px}
+.eves figure{overflow:hidden}
+.eves img{width:100%;height:100%;object-fit:cover}
+.eves .stack{display:grid;grid-template-rows:1fr 1fr}
+.eves .txt{background:var(--cream);display:flex;flex-direction:column}
+.eves .txt .hd{padding:34px 36px 26px;border-bottom:1px solid var(--line)}
+.eves .txt .sh{text-align:left}
+.eves .item{flex:1;padding:28px 36px;display:flex;flex-direction:column}
+.eves .item+.item{border-top:1px solid var(--line)}
+.eves .item h3{font-family:var(--display);font-weight:400;font-size:26px}
+.eves .item p{margin-top:10px;font-size:15.5px;line-height:1.7;color:var(--muted)}
+.eves .item .tlink{align-self:flex-start;margin-top:auto;padding-top:14px;font-size:14px}
+/* 8 sijwa: two rows, photo and text switching sides, on a tinted panel */
+.sij{width:min(1080px,100% - 48px);margin:56px auto 0;display:grid;gap:20px}
+.sij .row{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:14px;overflow:hidden}
+.sij .row:nth-child(even) figure{order:2}
+.sij figure{min-height:300px}
+.sij img{width:100%;height:100%;object-fit:cover}
+.sij .t{padding:clamp(28px,3.4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.sij h3{font-family:var(--display);font-weight:400;font-size:30px}
+.sij p{margin-top:12px;font-size:16px;line-height:1.75;color:#4A5357}
+.sij .tlink{align-self:flex-start;margin-top:18px;font-size:14px}
+/* 9 good to know: one tinted band, then a row of photos */
+.gtk{background:var(--sand);border-radius:14px;padding:clamp(32px,4vw,52px);display:grid;grid-template-columns:1fr 1fr;gap:0}
+.gtk>div{padding:0 clamp(20px,3vw,48px)}
+.gtk>div+div{border-left:1px solid rgba(45,53,58,.15)}
+.gtk h3{font-family:var(--sans);font-size:15px;font-weight:600;color:var(--slate)}
+.gtk ul{list-style:none;margin-top:18px;display:grid;gap:14px;padding:0}
+.gtk li{display:flex;align-items:center;gap:12px;font-size:15.5px;color:var(--slate)}
+.gtk li svg{width:20px;height:20px;flex:none;color:var(--olive)}
+.gtk .no li svg{color:var(--muted)}
+.strip5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.strip5 figure{aspect-ratio:1;border-radius:10px;overflow:hidden}
+.strip5 img{width:100%;height:100%;object-fit:cover}
+@media (max-width:1024px){.held,.meals{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.eves{grid-template-columns:1fr 1fr}.eves .stack{display:none}}
+@media (max-width:860px){.eves{grid-template-columns:1fr}.eves>figure{height:300px}.sij .row{grid-template-columns:1fr}.sij .row:nth-child(even) figure{order:0}.gtk{grid-template-columns:1fr;gap:28px}.gtk>div+div{border-left:0;border-top:1px solid rgba(45,53,58,.15);padding-top:28px}.strip5{grid-template-columns:repeat(5,40%);overflow-x:auto;scrollbar-width:none}.days .cflow{--cf-w:80vw!important}}
+@media (max-width:600px){.held,.meals{gap:12px}.held article{padding:22px 12px}.held figure{width:84px;height:84px}.held h3,.meal h3{font-size:19px}.held p,.meal p{font-size:13.5px}}
+</style>
+</head>
+<body data-page="inside">
+<div data-ritw="header"></div>
+<main id="main">
+
+<!-- ================= 1 HERO ================= -->
+<section class="phero">
+  <img src="img/nambwa-lodge.jpg" alt="The deck and fire pit at Nambwa Tented Lodge" width="1080" height="720">
+  <div class="in rv">
+    <p class="ey">Inside the retreats</p>
+    <h1>Inside Every Retreat</h1>
+    <p class="sub">Everything that comes with your retreat, from where you sleep to how each day unfolds.</p>
+  </div>
+</section>
+
+<!-- ================= 2 OVERVIEW: ALL RETREATS INCLUDE (auto scroll) ================= -->
+<!-- [IMAGE TBC] Fishing and Picnics use stand-in photos until shots from the lodge are supplied. -->
+<section class="section incl bg-white" aria-labelledby="inc-h">
+  <div class="wrap">
+    <div class="center">
+      <p class="ey rv">Overview</p>
+      <h2 class="sh rv" id="inc-h">All Retreats Include</h2>
+      <p class="lede-c rv">Accommodation at Nambwa Tented Lodge, every meal, and time each day in the wild with our guides.</p>
+    </div>
+    <div class="cflow rv" data-auto="3500" aria-roledescription="carousel" aria-label="What every retreat includes">
+      <div class="stage">
+        <figure class="slide"><img src="img/hero-elephant.jpg" alt="" loading="lazy" style="object-position:62% 50%"><b>Game drives</b></figure>
+        <figure class="slide"><img src="img/corporate.jpg" alt="" loading="lazy" style="object-position:30% 50%"><b>Boat cruise</b></figure>
+        <figure class="slide"><img src="img/bush-walk.jpg" alt="" loading="lazy"><b>Bush walks</b></figure>
+        <figure class="slide"><img src="img/p-builder.jpg" alt="" loading="lazy"><b>Fishing</b></figure>
+        <figure class="slide"><img src="img/lake-mats.jpg" alt="" loading="lazy"><b>Picnics</b></figure>
+      </div>
+      <div class="nav"><button type="button" data-prev aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <p class="alsoinc rv"><b>Also included:</b> <span>Workbook and diary · Ceremonies and certificate · Community · Park fees and levies</span></p>
+    <p class="notinc rv">Not included: flights and transfers</p>
+  </div>
+</section>
+
+<!-- ================= 3 HELD FROM THE MOMENT YOU BOOK ================= -->
+<section class="section bg-grey" aria-labelledby="held-h">
+  <div class="wrap">
+    <div class="center head">
+      <p class="ey rv">Before, during and after</p>
+      <h2 class="sh rv" id="held-h">Held From the Moment You Book</h2>
+      <p class="lede-c rv">Most journeys begin with an itinerary. Ours begins with people.</p>
+    </div>
+    <div class="held">
+      <article class="rv"><figure><img src="img/c-rupali.png" alt="" loading="lazy"></figure><h3>On-boarding and support</h3><p>A first conversation, a personal invitation and a Retreat Angel beside you.</p></article>
+      <article class="rv d1"><figure><img src="img/feminine-edge.jpg" alt="" loading="lazy" style="object-position:60% 50%"></figure><h3>Workbook and diary</h3><p>Your own workbook and diary to carry the teaching through each day.</p></article>
+      <article class="rv d2"><figure><img src="img/p-seeker.jpg" alt="" loading="lazy"></figure><h3>Ceremonies and certificate</h3><p>Ceremonies that mark the journey, and a certificate to take home.</p></article>
+      <article class="rv d3"><figure><img src="img/group-taj.jpg" alt="" loading="lazy"></figure><h3>Community</h3><p>Your group stays connected in its own WhatsApp circle long after.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 YOUR TREETOP SUITE ================= -->
+<section class="section suite bg-white" aria-labelledby="suite-h">
+  <div class="wrap split">
+    <figure class="pic rv">
+      <img src="img/nambwa-room.jpg" alt="A treetop suite at Nambwa with a canopied bed" width="1080" height="720" loading="lazy">
+      <div class="mapcard" role="img" aria-label="Map: Nambwa Tented Lodge on the Kwando River, Bwabwata National Park">
+        <svg viewBox="0 0 160 160" fill="none"><rect width="160" height="160" fill="#EDE7D9"/><path d="M0 40h160M0 80h160M0 120h160M40 0v160M80 0v160M120 0v160" stroke="#fff" stroke-width="1.4"/><path d="M-4 112c30-10 40 6 70-4s40-30 70-24 30 8 30 8" stroke="#9CBBC9" stroke-width="7" stroke-linecap="round"/><circle cx="84" cy="70" r="14" fill="#FA942F" opacity=".22"/><path d="M84 82s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15Z" fill="#2D353A"/><circle cx="84" cy="66.5" r="3.2" fill="#fff"/></svg>
+        <span>Nambwa Tented Lodge</span>
+      </div>
+    </figure>
+    <div class="rv d2">
+      <p class="ey">Where you sleep</p>
+      <h2 class="sh" id="suite-h">Your Treetop Suite</h2>
+      <div class="prose">
+        <!-- 50 to 60 words, drawn from the AMJ retreats page. [CONFIRM] -->
+        <p>Your suite at Nambwa Tented Lodge is nestled high amongst the tree canopies, on walkways above the Kwando floodplain. Each one is luxurious and private, with a sense of serenity that gives everyone room to rest between sessions. Fall asleep to hippos, and wake to birdsong and elephants coming down to drink.</p>
+      </div>
+      <div class="btns"><a class="btn" href="contact.html">Ask about your stay</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 NOURISHING MEALS ================= -->
+<!-- [IMAGE TBC] food photography from Nambwa. DRAFT lines. -->
+<section class="section bg-grey" aria-labelledby="meals-h">
+  <div class="wrap">
+    <div class="center head">
+      <p class="ey rv">At the table</p>
+      <h2 class="sh rv" id="meals-h">Nourishing Meals</h2>
+      <p class="lede-c rv">Food made with care, shared slowly, often outside.</p>
+    </div>
+    <div class="meals">
+      <article class="meal rv"><figure><img src="img/lake-mats.jpg" alt="" loading="lazy"></figure><h3>Plant-based menus</h3><p>Fresh, colourful plates that leave you light and nourished.</p></article>
+      <article class="meal rv d1"><figure><img src="img/sijwa.jpg" alt="" loading="lazy"></figure><h3>Grown at Sijwa</h3><p>Produce from the permaculture gardens of The Sijwa Project.</p></article>
+      <article class="meal rv d2"><figure><img src="img/nambwa-lodge.jpg" alt="" loading="lazy"></figure><h3>Trained local chefs</h3><p>Cooked by chefs from the communities around the lodge.</p></article>
+      <article class="meal rv d3"><figure><img src="img/corporate.jpg" alt="" loading="lazy"></figure><h3>Your dietary needs</h3><p>Tell us what you need before you arrive, and it is held.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6 YOUR DAYS IN THE WILD (no dark background) ================= -->
+<section class="section days bg-white" aria-labelledby="days-h">
+  <div class="wrap">
+    <div class="center">
+      <p class="ey rv">By day</p>
+      <h2 class="sh rv" id="days-h">Your Days in the Wild</h2>
+      <p class="lede-c rv">Each day has a gentle shape: practice, adventure, rest and circle.</p>
+    </div>
+    <!-- Copy for game drives, boat cruises and bush walks from the AMJ retreats page. [CONFIRM] experience page links. -->
+    <div class="cflow rv" aria-roledescription="carousel" aria-label="Experiences">
+      <div class="stage">
+        <div class="slide dslide"><span class="bar"><b>Game drives</b><small>Morning or afternoon</small></span><img src="img/hero-elephant.jpg" alt="" loading="lazy" style="object-position:62% 50%"></div>
+        <div class="slide dslide"><span class="bar"><b>Boat cruise</b><small>Morning or afternoon</small></span><img src="img/corporate.jpg" alt="" loading="lazy"></div>
+        <div class="slide dslide"><span class="bar"><b>Bush walks</b><small>With local guides</small></span><img src="img/bush-walk.jpg" alt="" loading="lazy"></div>
+        <div class="slide dslide"><span class="bar"><b>Sijwa Project tour</b><small>Meet the makers</small></span><img src="img/sijwa.jpg" alt="" loading="lazy"></div>
+        <div class="slide dslide"><span class="bar"><b>Morning practice</b><small>On the floodplain</small></span><img src="img/lake-mats.jpg" alt="" loading="lazy"></div>
+      </div>
+      <div class="nav"><button type="button" data-prev aria-label="Previous experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-next aria-label="Next experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 6l6 6-6 6"/></svg></button></div>
+      <div class="dots" aria-label="Choose experience"></div>
+      <div class="cap" aria-live="polite">
+        <div data-i="0"><p>Discover the unknown along meandering tracks within the Bwabwata National Park. Our guides find the perfect spot for morning coffee or sundowners.</p></div>
+        <div data-i="1" hidden><p>Past papyrus islands and reed floodplains, within a respectful distance of hippos, crocodiles and the area’s varied birdlife.</p></div>
+        <div data-i="2" hidden><p>Experience the bush in a more personal way. Our local guides share the medicinal uses of the flora and tales of growing up here.</p></div>
+        <div data-i="3" hidden><p>Spend time with the makers of our neighbouring community, and see where part of your booking goes.</p></div>
+        <div data-i="4" hidden><p>Yoga and breath on the floodplain as the sun rises, before the day’s circle begins.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7 YOUR EVENINGS ================= -->
+<section class="eves" aria-labelledby="eve-h">
+  <figure><img src="img/corporate.jpg" alt="Two guests watching the sun set over the river" loading="lazy" style="object-position:30% 50%"></figure>
+  <div class="txt">
+    <div class="hd"><p class="ey">After dark</p><h2 class="sh" id="eve-h">Your Evenings</h2></div>
+    <div class="item"><h3>Sundowner setup</h3><p>A quiet drink at the water’s edge as the sky turns gold, set up by our guides in true Retreats in the Wild style.</p></div>
+    <div class="item"><h3>Bush dinner</h3><p>Shared meals under the stars, around the fire, as the night sounds of the bush begin.</p></div>
+  </div>
+  <div class="stack"><figure><img src="img/nambwa-lodge.jpg" alt="The fire deck at Nambwa" loading="lazy"></figure><figure><img src="img/p-reclaimer.jpg" alt="A guest at dusk on the floodplain" loading="lazy"></figure></div>
+</section>
+
+<!-- ================= 8 MADE AT THE SIJWA PROJECT ================= -->
+<section class="section bg-white" aria-labelledby="sijwa-h">
+  <div class="wrap">
+    <div class="center">
+      <p class="ey rv">People and craft</p>
+      <h2 class="sh rv" id="sijwa-h">Made at The Sijwa Project</h2>
+      <p class="lede-c rv">The makers of our neighbouring community open their workshops to every retreat.</p>
+    </div>
+  </div>
+  <div class="sij">
+    <div class="row rv"><figure><img src="img/sijwa.jpg" alt="Guests making art alongside makers at The Sijwa Project" loading="lazy"></figure><div class="t"><h3>Art experience</h3><p>Spend an afternoon painting and making beside the artists of Sijwa. No experience needed, just your hands and some curiosity.</p></div></div>
+    <!-- [IMAGE TBC] a photo of the gratitude bracelets -->
+    <div class="row rv"><figure><img src="img/bush-walk.jpg" alt="Guests with a local guide" loading="lazy"></figure><div class="t"><h3>Gratitude Bracelet</h3><p>Each guest receives a bracelet made at Sijwa, a small reminder of the circle and of the people who made it.</p></div></div>
+  </div>
+  <p class="more rv"><a class="btn" href="philosophy.html">Read our philosophy</a></p>
+</section>
+
+<!-- ================= 9 GOOD TO KNOW ================= -->
+<section class="section bg-grey" aria-labelledby="gtk-h">
+  <div class="wrap">
+    <div class="center head">
+      <p class="ey rv">Practical</p>
+      <h2 class="sh rv" id="gtk-h">Good to Know</h2>
+    </div>
+    <div class="gtk rv">
+      <div><h3>Included</h3><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Bwabwata National Park fees</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Sustainability levies</li>
+      </ul></div>
+      <div class="no"><h3>Not included</h3><ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Flights to and from Namibia</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></svg>Transfers to Nambwa from nearby airports</li>
+      </ul></div>
+    </div>
+    <div class="strip5 rv">
+      <figure><img src="img/nambwa-room.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/nambwa-lodge.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/hero-elephant.jpg" alt="" loading="lazy" style="object-position:62% 50%"></figure>
+      <figure><img src="img/p-seeker.jpg" alt="" loading="lazy"></figure>
+      <figure><img src="img/bush-walk.jpg" alt="" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 10 YOUR PLACE IS WAITING ================= -->
+<section class="ctacard" aria-labelledby="cta-h">
+  <div class="card rv">
+    <img src="img/hero-elephant.jpg" alt="" width="1536" height="1024" loading="lazy">
+    <div>
+      <p class="ey">Begin here</p>
+      <h2 id="cta-h">Your Place Is Waiting</h2>
+      <p class="line">One calm step at a time. Whenever you are ready, there is a seat in the circle for you.</p>
+      <div class="btns"><a class="btn btn-fill" href="calendar.html">Find your retreat</a><a class="btn btn-w" href="contact.html">Talk to us</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div data-ritw="footer"></div>
+<script src="js/ritw-shell.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

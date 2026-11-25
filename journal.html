@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stories from the Wild | The Journal | Retreats in the Wild</title>
+<meta name="description" content="The Retreats in the Wild journal: retreat guides, stories from the circle and letters from Nambwa.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wdth,wght@0,8..144,50..150,200..500;1,8..144,50..150,200..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ritw.css">
+<link rel="stylesheet" href="css/ritw-shell.css">
+<style>
+/* 1 hero: eyebrow, headline, one short line */
+.jhero{padding:calc(var(--navh) + clamp(64px,7vw,104px)) 0 clamp(40px,4vw,56px);background:var(--white)}
+.jhero .kick{font-size:12.5px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--orange-deep)}
+.jhero h1{margin-top:16px;font-family:var(--display);font-weight:400;font-size:clamp(48px,6vw,88px);line-height:1;color:var(--slate);max-width:900px}
+.jhero h1 em{font-style:normal;color:var(--orange-deep)}
+.jhero p{margin-top:18px;max-width:560px;font-size:17px;line-height:1.7;color:var(--muted)}
+/* 2 search bar: search and categories in one row */
+.tools{background:var(--grey);padding:22px 0}
+.tools .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap}
+.search{position:relative;flex:0 1 380px}
+.search input{width:100%;font-size:15px;background:var(--white);border:1px solid rgba(45,53,58,.25);border-radius:999px;padding:12px 18px 12px 46px;color:var(--slate)}
+.search input:focus{outline:0;border-color:var(--orange);box-shadow:0 0 0 3px rgba(250,148,47,.14)}
+.search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.search button{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* 3 stories from the wild: sand cards, title, line, button, photo below with a wavy edge */
+.jposts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:48px}
+.jp{background:var(--sand);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;text-align:center}
+.jp[hidden]{display:none}
+.jp .b{padding:30px 26px 26px;display:flex;flex-direction:column;flex:1}
+.jp time{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-deep)}
+.jp h3{margin-top:10px;font-family:var(--display);font-weight:300;font-size:clamp(28px,2.4vw,34px);line-height:1.15;color:var(--slate)}
+.jp p{margin-top:12px;font-size:15px;line-height:1.6;color:#4A5357}
+.jp .rm{margin-top:auto;padding-top:22px}
+.jp .rm a{display:block;padding:11px;border:1px solid var(--slate);border-radius:999px;font-size:14px;font-weight:500;text-decoration:none;color:var(--slate);transition:background .3s,color .3s,border-color .3s}
+.jp .rm a:hover{background:var(--orange);border-color:var(--orange)}
+.jp figure{position:relative;aspect-ratio:16/10;overflow:hidden}
+.jp figure::before{content:"";position:absolute;left:0;right:0;top:-1px;height:22px;z-index:1;background:var(--sand);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v10c-20 6-40 6-60 0s-40-6-60 0-40 6-60 0-40-6-60 0-40 6-60 0-40-6-60 0-40 6-40 4z'/%3E%3C/svg%3E") top/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0h400v10c-20 6-40 6-60 0s-40-6-60 0-40 6-60 0-40-6-60 0-40 6-60 0-40-6-60 0-40 6-40 4z'/%3E%3C/svg%3E") top/100% 100% no-repeat}
+.jp figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.jp:hover figure img{transform:scale(1.05)}
+.count{font-size:13px;color:var(--muted);margin-top:28px;text-align:center}
+.loadmore{text-align:center;margin-top:48px}
+.loadmore[hidden]{display:none}
+@media (max-width:1024px){.jposts{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.jposts{grid-template-columns:1fr}.tools .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}.search{width:100%}.tools .chips{min-width:0}}
+</style>
+</head>
+<body class="head-solid" data-page="journal">
+<div data-ritw="header"></div>
+<main id="main">
+
+<!-- ================= 1 HERO ================= -->
+<section class="jhero" aria-labelledby="j-h">
+  <div class="wrap rv">
+    <p class="kick">The Retreats in the Wild journal</p>
+    <h1 id="j-h"><em>Stories</em> from the Wild</h1>
+    <p>Retreat guides, letters from Nambwa and the quiet lessons the wild keeps teaching us.</p>
+  </div>
+</section>
+
+<!-- ================= 2 SEARCH BAR: search and categories in the same row ================= -->
+<section class="tools" aria-label="Search and filter the journal">
+  <div class="wrap">
+    <form class="search" role="search" id="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><label class="sr" for="q">Search articles</label><input id="q" type="search" placeholder="Search articles"><button type="submit">Search</button></form>
+    <div class="chips" id="cats" role="group" aria-label="Categories">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="retreats" aria-pressed="false">Retreats</button>
+      <button type="button" data-f="pilgrimages" aria-pressed="false">Pilgrimages</button>
+      <button type="button" data-f="nambwa" aria-pressed="false">Nambwa Tented Lodge</button>
+      <button type="button" data-f="sijwa" aria-pressed="false">The Sijwa Project</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 STORIES FROM THE WILD: 9 cards, 3 per row, load more ================= -->
+<!-- Posts 3, 4 and 5 are live on africanmonarchjourneys.com; the rest are DRAFT titles and dates for layout. -->
+<section class="section bg-white" style="padding-top:clamp(56px,6vw,88px)" aria-labelledby="latest-h">
+  <div class="wrap">
+    <div class="center">
+      <p class="ey rv">Latest</p>
+      <h2 class="sh rv" id="latest-h">Stories from the Wild</h2>
+    </div>
+    <div class="jposts" id="posts">
+      <article class="jp" data-cat="retreats nambwa"><div class="b"><time datetime="2026-11-10">10 November 2026</time><h3>Your 2027 Guide to Retreats at Nambwa</h3><p>Every retreat we hold at our own lodge in 2027, who leads it and how to choose the one calling you.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/nambwa-lodge.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="retreats pilgrimages"><div class="b"><time datetime="2026-11-03">3 November 2026</time><h3>Your 2027 Guide to International Retreats</h3><p>India, Bali, Peru, Egypt, Spain and Durban, with 60+ retreats of experience behind them.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/r-peru.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="retreats"><div class="b"><time datetime="2026-09-01">1 September 2026</time><h3>The Feminine Edge</h3><p>Leave your old self behind and embark on a journey to deepen your awareness, awaken your inner power, and embrace a fuller life.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/feminine-edge.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="retreats"><div class="b"><time datetime="2026-08-28">28 August 2026</time><h3>Ultimate Breakthrough Experience</h3><p>Leave your old self behind and embark on a journey to deepen your awareness, awaken your inner power, and embrace a fuller life.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/corporate.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="nambwa"><div class="b"><time datetime="2026-08">August 2026</time><h3>Why The African Wild Is The Most Honest Teacher</h3><p>Travelling to Africa is a bucket list item for many. Here are ways to make the most of your trip.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/hero-elephant.jpg" alt="" loading="lazy" style="object-position:62% 50%"></figure></article>
+      <article class="jp" data-cat="retreats nambwa"><div class="b"><time datetime="2026-07-22">22 July 2026</time><h3>What Happens on a Wild Woman Retreat</h3><p>Five nights, one teaching and a circle of women. A gentle walk through the days.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/r-wildwoman.jpg" alt="" loading="lazy" style="object-position:30% 50%"></figure></article>
+      <article class="jp" data-cat="retreats"><div class="b"><time datetime="2026-07-08">8 July 2026</time><h3>Kintsugi: Mending With Gold</h3><p>The Japanese art of golden repair, and why every part of your story can become beautiful.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/p-seeker.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="nambwa"><div class="b"><time datetime="2026-06-24">24 June 2026</time><h3>A Morning on the Kwando</h3><p>From first light to first coffee: what an ordinary retreat morning at Nambwa feels like.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/lake-mats.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="sijwa"><div class="b"><time datetime="2026-06-10">10 June 2026</time><h3>Inside The Sijwa Project</h3><p>Meet the makers next door, and see how a retreat afternoon becomes part of a community’s story.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/sijwa.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="pilgrimages"><div class="b"><time datetime="2026-05-27">27 May 2026</time><h3>Ten Days in India, in Guests’ Words</h3><p>“This may be advertised as a 10-day retreat, but it is SO much more.” Guests look back.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/group-taj.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="retreats"><div class="b"><time datetime="2026-05-13">13 May 2026</time><h3>Who Am I Without the Title?</h3><p>A question many men carry quietly for years, and what changes when you ask it out loud.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/p-threshold.jpg" alt="" loading="lazy"></figure></article>
+      <article class="jp" data-cat="sijwa nambwa"><div class="b"><time datetime="2026-04-29">29 April 2026</time><h3>Twelve Per Cent: Where Your Booking Goes</h3><p>How every retreat supports the conservancies and communities living beside Bwabwata.</p><div class="rm"><a href="journal-post.html">Learn More</a></div></div><figure><img src="img/bush-walk.jpg" alt="" loading="lazy"></figure></article>
+    </div>
+    <p class="empty" id="none">No stories match that yet. Try another word or category.</p>
+    <p class="count" id="count" aria-live="polite"></p>
+    <p class="loadmore" id="more"><button class="btn" type="button">Load more</button></p>
+  </div>
+</section>
+
+<!-- ================= 4 CTA (same as other pages) ================= -->
+<section class="ctacard" aria-labelledby="cta-h" style="background:var(--white)">
+  <div class="card rv">
+    <img src="img/lake-mats.jpg" alt="" width="1080" height="720" loading="lazy">
+    <div>
+      <p class="ey">Your turn</p>
+      <h2 id="cta-h">Ready to Write Your Own?</h2>
+      <p class="line">Every story here began with one conversation.</p>
+      <div class="btns"><a class="btn btn-fill" href="calendar.html">Find your retreat</a><a class="btn btn-w" href="contact.html">Talk to us</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<!-- 5 Newsletter (same as other pages), then 6 the RITW footer -->
+<div data-ritw="footer" data-newsletter></div>
+<script src="js/ritw-shell.js"></script>
+<script src="js/site.js"></script>
+<script>
+/* journal: category + search + load more (9 first, then 3 at a time) */
+(() => {
+  const posts = [...document.querySelectorAll("#posts .jp")], cats = [...document.querySelectorAll("#cats button")];
+  const q = document.getElementById("q"), more = document.getElementById("more"), none = document.getElementById("none"), count = document.getElementById("count");
+  let cat = "all", limit = 9;
+  const render = () => {
+    const term = q.value.trim().toLowerCase();
+    const match = posts.filter(p => (cat === "all" || p.dataset.cat.split(" ").includes(cat)) && (!term || p.textContent.toLowerCase().includes(term)));
+    posts.forEach(p => p.hidden = true);
+    match.slice(0, limit).forEach(p => p.hidden = false);
+    more.hidden = match.length <= limit;
+    none.classList.toggle("on", !match.length);
+    count.textContent = match.length ? `Showing ${Math.min(limit, match.length)} of ${match.length}` : "";
+  };
+  cats.forEach(b => b.addEventListener("click", () => { cats.forEach(x => x.setAttribute("aria-pressed", x === b)); cat = b.dataset.f; limit = 9; render(); }));
+  document.getElementById("search").addEventListener("submit", e => { e.preventDefault(); limit = 9; render(); });
+  q.addEventListener("input", () => { limit = 9; render(); });
+  more.querySelector("button").addEventListener("click", () => { limit += 3; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

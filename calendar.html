@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retreats Calendar 2027 | Retreats in the Wild</title>
+<meta name="description" content="Every Retreats in the Wild journey for 2027: dates, places and teachings, from Nambwa in Namibia to India, Bali, Peru, Egypt, Spain and Durban.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wdth,wght@0,8..144,50..150,200..500;1,8..144,50..150,200..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ritw.css">
+<link rel="stylesheet" href="css/ritw-shell.css">
+<style>
+body{--rs-foot-bg:var(--grey)}
+/* months row: twelve pills, months with a retreat are filled and go to that retreat */
+.months{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:36px}
+.months a,.months span{min-width:64px;padding:9px 14px;border-radius:999px;font-size:13px;font-weight:500;text-align:center;text-decoration:none;border:1px solid var(--line);color:#A0A6A9;position:relative}
+.months a{background:var(--slate);border-color:var(--slate);color:var(--grey);transition:background .3s,border-color .3s,color .3s}
+.months a::after{content:"";position:absolute;left:50%;bottom:-9px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--orange)}
+.months a:hover,.months a.on{background:var(--orange);border-color:var(--orange);color:var(--slate)}
+/* upcoming: a vertical line with a date on it; photo and details switch sides each row */
+.tl{position:relative;margin-top:64px;display:grid;gap:56px}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.trow{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 120px;align-items:center;scroll-margin-top:110px}
+.trow:nth-child(even) .tpic{order:2}
+.tpic{display:block;aspect-ratio:16/11;border-radius:14px;overflow:hidden}
+.tpic img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.trow:hover .tpic img{transform:scale(1.04)}
+.tdate{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:var(--white);border:1px solid var(--line);display:grid;place-content:center;text-align:center;line-height:1;z-index:1;box-shadow:0 0 0 8px var(--grey)}
+.tdate b{font-family:var(--display);font-weight:400;font-size:26px;color:var(--slate)}
+.tdate small{display:block;margin-top:3px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep)}
+.tinfo .pills{display:flex;gap:8px;flex-wrap:wrap}
+.tinfo .pills span{padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;color:var(--muted);background:var(--white)}
+.tinfo h3{margin-top:14px;font-family:var(--display);font-weight:400;font-size:clamp(30px,2.8vw,38px);line-height:1.08}
+.tinfo h3 a{text-decoration:none}
+.tinfo p{margin-top:12px;font-size:16px;line-height:1.7;color:var(--muted);max-width:460px}
+.tinfo .tags{margin-top:16px}
+.tinfo .btns{margin-top:22px}
+.tinfo .btns .btn{padding:12px 24px;font-size:14px}
+/* all retreats: a tinted band with wavy edges, filters, cards at staggered heights */
+.band{position:relative;background:var(--sand);padding:clamp(80px,8vw,120px) 0}
+.band .wv{position:absolute;left:0;right:0;width:100%;height:40px;color:var(--grey)}
+.band .wv.t{top:-1px}
+.band .wv.b{bottom:-1px;transform:scaleY(-1)}
+.band .chips{justify-content:center;margin-top:28px}
+.agrid{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px;margin-top:48px}
+.acard{width:calc((100% - 60px) / 4);text-decoration:none;color:inherit;scroll-margin-top:110px}
+.acard[hidden]{display:none}
+.acard:nth-child(even){margin-top:28px}
+.acard figure{aspect-ratio:4/3.3;border-radius:12px;overflow:hidden;position:relative}
+.acard img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.acard:hover img{transform:scale(1.05)}
+.acard .when{position:absolute;left:10px;bottom:10px;background:rgba(247,244,236,.95);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:500}
+.acard .tags{margin-top:14px}
+.acard .tag{background:var(--white);color:var(--slate)}
+.acard h3{margin-top:10px;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15}
+.acard p{margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.acard .tlink{display:inline-block;margin-top:12px;font-size:14px}
+.acard:target figure{box-shadow:0 0 0 3px var(--orange)}
+@media (max-width:1024px){.acard{width:calc((100% - 20px) / 2)}.trow{gap:0 96px}}
+@media (max-width:860px){.tl::before{left:38px}.trow,.trow:nth-child(even){grid-template-columns:1fr;padding-left:96px;gap:18px}.trow:nth-child(even) .tpic{order:0}.tdate{left:38px;top:0;transform:translateX(-50%)}}
+@media (max-width:600px){.acard{width:100%}.acard:nth-child(even){margin-top:0}.months a,.months span{min-width:0;padding:8px 11px;font-size:12px}.tl::before{left:24px}.trow,.trow:nth-child(even){padding-left:64px}.tdate{left:24px;width:56px;height:56px}.tdate b{font-size:20px}}
+</style>
+</head>
+<body data-page="calendar">
+<div data-ritw="header"></div>
+<main id="main">
+
+<!-- ================= 1 HERO: centred, full-width photo, wavy edge ================= -->
+<section class="phero">
+  <img src="img/hero-elephant.jpg" alt="An elephant at the water’s edge as the sun sets over Bwabwata" width="1536" height="1024" style="object-position:62% 50%">
+  <div class="in rv">
+    <p class="ey">Retreats calendar 2027</p>
+    <h1>Your Year, Somewhere Wild</h1>
+    <p class="sub">Eleven journeys across seven countries. Find the dates, the place and the teaching that are calling you.</p>
+    <div class="btns"><a class="btn btn-o btn-lg" href="#upcoming">See upcoming dates<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a></div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52c120-26 240-38 360-30s240 40 360 40 240-34 360-40 240 16 360 30V90H0Z" fill="currentColor"/></svg>
+</section>
+
+<!-- ================= 2 UPCOMING RETREATS: the next four, soonest first ================= -->
+<section class="section bg-grey" id="upcoming" aria-labelledby="up-h" style="padding-top:clamp(48px,5vw,72px)">
+  <div class="wrap">
+    <div class="center">
+      <p class="ey rv">Soonest first</p>
+      <h2 class="sh rv" id="up-h">Upcoming Retreats</h2>
+    </div>
+    <nav class="months rv" aria-label="Retreats by month, 2027">
+      <a href="#india-pilgrimage">Jan</a><a href="#untamed-men">Feb</a><a href="#business-mastery">Mar</a><span>Apr</span><a href="#machu-picchu">May</a><span>Jun</span><span>Jul</span><a href="#kintsugi">Aug</a><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+    </nav>
+    <div class="tl">
+      <article class="trow rv" id="india-pilgrimage">
+        <a class="tpic" href="join-the-circle.html?retreat=india-pilgrimage" tabindex="-1" aria-hidden="true"><img src="img/r-india.jpg" alt="" loading="lazy"></a>
+        <span class="tdate"><b>11</b><small>Jan</small></span>
+        <div class="tinfo"><div class="pills"><span>11 to 20 January 2027</span><span>Agra, Rishikesh and the Himalayas</span></div><h3><a href="join-the-circle.html?retreat=india-pilgrimage">The Incredible India Pilgrimage</a></h3><p>Ten sacred days. A return to your true nature, along India’s holy rivers and temples.</p><div class="tags"><span class="tag">Pilgrimage</span><span class="tag lt">International</span></div><div class="btns"><a class="btn btn-fill" href="join-the-circle.html?retreat=india-pilgrimage">Reserve a place</a><a class="btn" href="contact.html">Talk to us</a></div></div>
+      </article>
+      <article class="trow rv" id="untamed-men">
+        <a class="tpic" href="join-the-circle.html?retreat=untamed-men" tabindex="-1" aria-hidden="true"><img src="img/r-untamed.jpg" alt="" loading="lazy" style="object-position:72% 50%"></a>
+        <span class="tdate"><b>19</b><small>Feb</small></span>
+        <div class="tinfo"><div class="pills"><span>19 to 24 February 2027</span><span>Nambwa, Namibia</span></div><h3><a href="join-the-circle.html?retreat=untamed-men">Untamed Men</a></h3><p>This retreat isn’t about becoming someone different. It’s about coming home to the unstoppable force you already are.</p><div class="tags"><span class="tag">Men’s</span><span class="tag lt">At Nambwa</span></div><div class="btns"><a class="btn btn-fill" href="join-the-circle.html?retreat=untamed-men">Reserve a place</a><a class="btn" href="contact.html">Talk to us</a></div></div>
+      </article>
+      <article class="trow rv" id="business-mastery">
+        <a class="tpic" href="join-the-circle.html?retreat=business-mastery" tabindex="-1" aria-hidden="true"><img src="img/r-business.jpg" alt="" loading="lazy"></a>
+        <span class="tdate"><b>12</b><small>Mar</small></span>
+        <div class="tinfo"><div class="pills"><span>12 to 17 March 2027</span><span>Nambwa, Namibia</span></div><h3><a href="join-the-circle.html?retreat=business-mastery">Business Mastery</a></h3><p>Unlock the secrets to business mastery with a comprehensive five-day workshop in the Namibian wilderness. By application.</p><div class="tags"><span class="tag">Leaders</span><span class="tag lt">At Nambwa</span></div><div class="btns"><a class="btn btn-fill" href="join-the-circle.html?retreat=business-mastery">Apply</a><a class="btn" href="contact.html">Talk to us</a></div></div>
+      </article>
+      <article class="trow rv" id="wild-woman">
+        <a class="tpic" href="join-the-circle.html?retreat=wild-woman" tabindex="-1" aria-hidden="true"><img src="img/r-wildwoman.jpg" alt="" loading="lazy" style="object-position:30% 50%"></a>
+        <span class="tdate"><b>26</b><small>Mar</small></span>
+        <div class="tinfo"><div class="pills"><span>26 to 31 March 2027</span><span>Nambwa, Namibia</span></div><h3><a href="join-the-circle.html?retreat=wild-woman">Wild Woman</a></h3><p>A five-night initiatory journey through the wild heart of Namibia, inspired by the metamorphosis of the African Monarch butterfly.</p><div class="tags"><span class="tag">Women’s</span><span class="tag lt">At Nambwa</span></div><div class="btns"><a class="btn btn-fill" href="join-the-circle.html?retreat=wild-woman">Reserve a place</a><a class="btn" href="contact.html">Talk to us</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3 ALL RETREATS: the other seven ================= -->
+<!-- [Confirm which 11 retreats]. Kintsugi location and photo [CONFIRM]. Some photos are stand-ins. -->
+<section class="band" aria-labelledby="all-h">
+  <svg class="wv t" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v18c-120 14-240 18-360 8S840 2 720 10 480 34 360 30 120 10 0 18Z" fill="currentColor"/></svg>
+  <div class="wrap">
+    <div class="center">
+      <p class="ey rv">Every journey</p>
+      <h2 class="sh rv" id="all-h">All Retreats</h2>
+    </div>
+    <div class="chips rv" data-for="#grid" data-empty="#none" role="group" aria-label="Filter retreats">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="women" aria-pressed="false">Women’s</button>
+      <button type="button" data-f="men" aria-pressed="false">Men’s</button>
+      <button type="button" data-f="pilgrimage" aria-pressed="false">Pilgrimages</button>
+      <button type="button" data-f="nambwa" aria-pressed="false">At Nambwa</button>
+      <button type="button" data-f="sa" aria-pressed="false">South Africa</button>
+      <button type="button" data-f="intl" aria-pressed="false">International</button>
+    </div>
+    <div class="agrid" id="grid">
+      <a class="acard rv" id="machu-picchu" data-tags="pilgrimage intl" href="join-the-circle.html?retreat=machu-picchu"><figure><img src="img/r-peru.jpg" alt="" loading="lazy"><span class="when">18 to 28 May 2027</span></figure><div class="tags"><span class="tag">Pilgrimage</span><span class="tag">International</span></div><h3>A Pilgrimage to Purpose</h3><p>Machu Picchu, Peru. Walk through fear and rediscover your purpose.</p><span class="tlink">View retreat →</span></a>
+      <a class="acard rv d1" id="bali" data-tags="intl" href="join-the-circle.html?retreat=bali"><figure><img src="img/r-bali.jpg" alt="" loading="lazy"><span class="when">25 May to 4 Jun 2027</span></figure><div class="tags"><span class="tag">Transformational</span><span class="tag">International</span></div><h3>Ignite Your Soul</h3><p>Bali, Indonesia. Rice terraces, temples and a fuller life.</p><span class="tlink">View retreat →</span></a>
+      <a class="acard rv d2" id="kintsugi" data-tags="nambwa" href="contact.html"><figure><img src="img/p-seeker.jpg" alt="" loading="lazy"><span class="when">8 to 14 Aug 2027</span></figure><div class="tags"><span class="tag">Transformational</span><span class="tag">At Nambwa</span></div><h3>Kintsugi</h3><p>A seven-day journey where the art of golden repair becomes a way of seeing.</p><span class="tlink">View retreat →</span></a>
+      <a class="acard rv d3" id="camino" data-tags="pilgrimage intl" href="contact.html"><figure><img src="img/p-builder.jpg" alt="" loading="lazy"><span class="when">Dates soon</span></figure><div class="tags"><span class="tag">Pilgrimage</span><span class="tag">International</span></div><h3>Camino Primitivo</h3><p>Spain. The long green miles of the oldest Camino, walked together.</p><span class="tlink">View retreat →</span></a>
+      <a class="acard rv" id="egypt" data-tags="pilgrimage intl" href="contact.html"><figure><img src="img/feminine-edge.jpg" alt="" loading="lazy"><span class="when">Dates soon</span></figure><div class="tags"><span class="tag">Pilgrimage</span><span class="tag">International</span></div><h3>Discover the Temple Within</h3><p>Egypt. The temples along the Nile, and the one inside you.</p><span class="tlink">View retreat →</span></a>
+      <a class="acard rv d1" id="durban" data-tags="sa" href="join-the-circle.html?retreat=durban"><figure><img src="img/r-durban.jpg" alt="" loading="lazy" style="object-position:40% 50%"><span class="when">Dates soon</span></figure><div class="tags"><span class="tag">Transformational</span><span class="tag">South Africa</span></div><h3>Awakening</h3><p>Durban, South Africa. Reconnect with your true, joyous essence.</p><span class="tlink">View retreat →</span></a>
+      <a class="acard rv d2" id="wild-eyes" data-tags="nambwa" href="contact.html"><figure><img src="img/hero-elephant.jpg" alt="" loading="lazy" style="object-position:62% 50%"><span class="when">Dates soon</span></figure><div class="tags"><span class="tag">Photography</span><span class="tag">At Nambwa</span></div><h3>Wild Eyes</h3><p>See the wild, and your life, through the lens with Herbert Brauer.</p><span class="tlink">View retreat →</span></a>
+    </div>
+    <p class="empty" id="none">This journey is in <a class="tlink" href="#upcoming" style="font-size:inherit">Upcoming Retreats</a> above.</p>
+  </div>
+  <svg class="wv b" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v18c-120 14-240 18-360 8S840 2 720 10 480 34 360 30 120 10 0 18Z" fill="currentColor"/></svg>
+</section>
+
+<!-- ================= 4 CTA (same as other pages) ================= -->
+<section class="ctacard" aria-labelledby="cta-h">
+  <div class="card rv">
+    <img src="img/p-seeker.jpg" alt="" width="1080" height="720" loading="lazy">
+    <div>
+      <p class="ey">Not sure yet?</p>
+      <h2 id="cta-h">Not Sure Which Is Yours?</h2>
+      <p class="line">Tell us what is stirring and we will help you find the journey that fits.</p>
+      <div class="btns"><a class="btn btn-fill" href="join-the-circle.html">Find your retreat</a><a class="btn btn-w" href="contact.html">Talk to us</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<div data-ritw="footer"></div>
+<script src="js/ritw-shell.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
