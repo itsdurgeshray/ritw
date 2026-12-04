@@ -142,6 +142,31 @@ $$(".tline").forEach(t => {
   figma ? (t.style.setProperty("--p", "100%"), $$("li", t).forEach(li => li.classList.add("on"))) : io.observe(t);
 });
 
+/* ---------- wavy timeline: a butterfly travels the path as the section scrolls past ---------- */
+$$("[data-road]").forEach(R => {
+  const path = $(".wave .prog", R), svg = $(".wave", R), fly = $(".flyer", R), lis = $$("li", R);
+  if (!path || !fly) return;
+  const L = path.getTotalLength();
+  path.style.strokeDasharray = L;
+  const stops = [100, 300, 500, 700, 900];
+  const place = t => {
+    t = Math.max(0, Math.min(1, t));
+    path.style.strokeDashoffset = L * (1 - t);
+    const pt = path.getPointAtLength(L * t), ahead = path.getPointAtLength(Math.min(L, L * t + 4));
+    const sx = svg.clientWidth / 1000, sy = svg.clientHeight / 140;
+    const x = pt.x * sx, y = svg.offsetTop + pt.y * sy;
+    const ang = Math.atan2((ahead.y - pt.y) * sy, (ahead.x - pt.x) * sx) * 180 / Math.PI;
+    fly.style.transform = `translate(${x}px, ${y}px) translate(-50%,-50%) rotate(${ang * .5}deg)`;
+    lis.forEach((li, k) => li.classList.toggle("on", pt.x >= stops[k] - 2));
+  };
+  if (figma || matchMedia("(prefers-reduced-motion: reduce)").matches) { place(1); return; }
+  const tick = () => {
+    const r = R.getBoundingClientRect(), vh = innerHeight;
+    place((vh * .8 - r.top) / (r.height + vh * .3));
+  };
+  addEventListener("scroll", tick, { passive: true }); addEventListener("resize", tick); tick();
+});
+
 /* ---------- centre-focus carousel (.cflow): middle slide larger, neighbours peek in ----------
    .cflow > .stage > .slide*   optional .cap > [data-i]   optional .dots   .nav [data-prev]/[data-next]
    data-auto="5000" autoplays (paused on hover and focus); clicking a side slide brings it to the centre */

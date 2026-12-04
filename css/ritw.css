@@ -491,3 +491,36 @@ body.figma *{animation:none!important}
 
 @media (max-width:860px){.cflow{--cf-w:min(360px,72vw)!important;--cf-h:420px!important}}
 @media (max-width:600px){.ctacard .card{border-radius:16px;width:calc(100% - 32px)}.cflow{--cf-w:78vw!important;--cf-h:380px!important}.cflow .nav{width:calc(78vw + 16px)}}
+
+/* wavy timeline with butterfly pins (About: The Road So Far) */
+.road{position:relative;margin-top:56px;height:560px}
+.road .wave{position:absolute;left:0;top:210px;width:100%;height:140px;overflow:visible}
+.road .wave path{fill:none;vector-effect:non-scaling-stroke}
+.road .wave .base{stroke:rgba(45,53,58,.22);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
+.road .wave .prog{stroke:var(--orange);stroke-width:2}
+.road ol{list-style:none;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:100%}
+.road li{position:relative}
+.road .pin{position:absolute;left:50%;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--white);border:1.5px solid rgba(45,53,58,.18);display:grid;place-items:center;transition:border-color .5s,background .5s;z-index:1}
+.road li.up .pin{top:214px}
+.road li.dn .pin{top:294px}
+.road .pin img{width:28px;height:auto;opacity:.55;transition:opacity .5s}
+.road li.on .pin{border-color:var(--orange);background:var(--cream)}
+.road li.on .pin img{opacity:1}
+.road .t{position:absolute;left:8px;right:8px;text-align:center}
+.road li.up .t{bottom:calc(560px - 196px)}
+.road li.dn .t{top:362px}
+.road .yr{display:block;font-family:var(--display);font-weight:300;font-size:clamp(34px,3vw,44px);line-height:1;color:var(--slate)}
+.road .mo{display:block;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep);margin-bottom:8px}
+.road p{margin:12px auto 0;font-size:15px;line-height:1.6;color:var(--muted);max-width:220px}
+.road .flyer{position:absolute;left:0;top:0;width:40px;height:auto;z-index:2;pointer-events:none;transform:translate(-50%,-50%);will-change:transform;filter:none}
+.road li.now .yr{color:var(--orange-deep)}
+@media (max-width:860px){
+  .road{height:auto;padding-left:64px}
+  .road .wave{display:none}
+  .road ol{display:grid;grid-template-columns:1fr;gap:36px;height:auto}
+  .road ol::before{content:"";position:absolute;left:-39px;top:20px;bottom:20px;width:2px;background:repeating-linear-gradient(180deg,var(--orange) 0 6px,transparent 6px 12px)}
+  .road .pin,.road li.up .pin,.road li.dn .pin{left:-64px;top:0;margin-left:0}
+  .road .t,.road li.up .t,.road li.dn .t{position:static;text-align:left}
+  .road p{margin-left:0}
+  .road .flyer{display:none}
+}

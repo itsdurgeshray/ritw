@@ -70,6 +70,15 @@ const header = () => `<a class="skip" href="#main">Skip to content</a>
   <a class="rs-cta" href="contact.html">Enquire</a>
 </div>`;
 
+/* ad landing pages: logo, phone and one call to action, no menu */
+const lpHeader = (cta = "#enquire", label = "Begin here") => `<a class="skip" href="#main">Skip to content</a>
+<header class="rs-head rs-lp" id="rs-head">
+  <div class="row">
+    ${logo("#top")}
+    <div class="r"><a class="rs-tel" href="https://wa.me/264811252122">${ico.wa}<span>+264 (0)81 125 2122</span></a><a class="rs-cta" href="${cta}">${label}</a></div>
+  </div>
+</header>`;
+
 /* landscape silhouette over the footer (hills, acacias and a lone elephant) */
 const LAND = `<svg viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 140V96c60-6 120-22 190-22s120 18 190 14 110-30 180-30 120 26 200 24 140-34 220-34 120 22 190 24 110-16 160-18 80 8 110 10v76Z"/><g fill="currentColor"><path d="M236 84c-2-14-4-26-2-34h4c2 8 0 20-2 34Z"/><path d="M206 52c10-8 30-12 30-12s22 2 34 10c-14 4-50 6-64 2Z"/><path d="M1096 78c-1-12-3-22-1-30h4c1 8 0 18-1 30Z"/><path d="M1072 50c9-7 27-10 27-10s20 2 31 9c-12 3-45 5-58 1Z"/><path d="M1162 82c-1-9-2-16 0-22h3c1 6 0 13-1 22Z"/><path d="M1146 62c6-5 18-7 18-7s14 1 21 6c-8 2-30 3-39 1Z"/><path d="M742 66c0-6 4-12 12-14 6-6 16-8 26-6 10-2 18 2 22 8 4 2 6 6 6 10v10h-4v-6h-4v8h-5v-8h-24v8h-5v-8h-4c-2 4-6 8-10 8 2-4 3-8 3-12-6 0-12 4-13 10Z"/></g></svg>`;
 
@@ -100,7 +109,7 @@ const footer = nl => `${nl ? newsletter() : ""}
 </footer>`;
 const mini = () => `<footer class="rs-mini"><div class="in"><span>© 2026 Retreats in the Wild</span><span class="l"><a href="tel:+264811252122">+264 (0)81 125 2122</a><a href="mailto:hello@retreatsinthewild.com">hello@retreatsinthewild.com</a><a href="#">Privacy policy</a><a href="#">Booking terms</a></span></div></footer>`;
 
-$$('[data-ritw="header"]').forEach(el => el.outerHTML = header());
+$$('[data-ritw="header"]').forEach(el => el.outerHTML = el.dataset.variant === "lp" ? lpHeader(el.dataset.cta, el.dataset.label) : header());
 $$('[data-ritw="footer"]').forEach(el => el.outerHTML = el.dataset.variant === "mini" ? mini() : footer(el.hasAttribute("data-newsletter")));
 
 const head = $("#rs-head");
@@ -108,11 +117,13 @@ if (head) {
   const onScroll = () => head.classList.toggle("solid", scrollY > 40);
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const drawer = $("#rs-drawer"), burger = $(".rs-burger", head);
+  if (drawer && burger) {
   const set = open => { drawer.classList.toggle("open", open); drawer.setAttribute("aria-hidden", !open); burger.setAttribute("aria-expanded", open); document.body.classList.toggle("menu-open", open); };
   burger.addEventListener("click", () => set(true));
   $(".x", drawer).addEventListener("click", () => set(false));
   $$("a", drawer).forEach(a => a.addEventListener("click", () => set(false)));
   addEventListener("keydown", e => { if (e.key === "Escape" && drawer.classList.contains("open")) set(false); });
+  }
 }
 $$(".rs-news-form").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); const i = $("input", f); if (!i.checkValidity()) { i.focus(); return; } f.classList.add("done"); }));
 })();

@@ -53,6 +53,12 @@ body{--rs-foot-bg:var(--grey)}
 .pc .socrow .soc svg{width:15px;height:15px}
 @media (max-width:1024px){.creds{grid-template-columns:1fr 1fr}.creds>div:nth-child(3){border-left:0}.creds>div:nth-child(n+3){border-top:1px solid var(--line)}}
 @media (max-width:860px){.prof .pgrid,.prof:nth-of-type(even) .pgrid{grid-template-columns:1fr}.prof:nth-of-type(even) .ph{order:0}.up{grid-template-columns:1fr}.meet .cflow{--cf-h:440px}}
+.qsep{position:relative;isolation:isolate;overflow:hidden;padding:clamp(48px,5vw,72px) 24px;text-align:center;color:var(--cream)}
+.qsep .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.qsep .shade{position:absolute;inset:0;z-index:-1;background:rgba(36,42,46,.55)}
+.qsep .in{max-width:900px;margin:0 auto}
+.qsep blockquote{font-family:var(--display);font-weight:300;font-size:clamp(28px,3vw,42px);line-height:1.2;text-wrap:balance}
+.qsep figcaption{margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
 </style>
 </head>
 <body data-page="facilitators">
@@ -158,7 +164,12 @@ body{--rs-foot-bg:var(--grey)}
 </div></section>
 </div>
 
-<img class="pbreak" src="img/hero-elephant.jpg" alt="An elephant at the water’s edge in Bwabwata" width="1536" height="1024" loading="lazy" style="object-position:62% 55%">
+<!-- separator: low band, blurred photo with a quote (replaces the tall photo break) -->
+<section class="qsep" aria-label="Quote">
+  <img class="bg" src="img/sep-elephant-blur.jpg" alt="" width="1600" height="1067" loading="lazy">
+  <div class="shade"></div>
+  <figure class="in rv"><blockquote>“Nature remembers what humanity has forgotten.”</blockquote><figcaption>Tinolla Rodgers</figcaption></figure>
+</section>
 
 <div id="profiles-2">
 <section class="prof" id="cobus" aria-labelledby="p4"><div class="pgrid">
@@ -203,7 +214,12 @@ body{--rs-foot-bg:var(--grey)}
 </div></section>
 </div>
 
-<img class="pbreak" src="img/lake-mats.jpg" alt="Morning practice on the floodplain at Nambwa" width="1080" height="720" loading="lazy">
+<!-- separator: low band, blurred photo with a quote (replaces the tall photo break). [CONFIRM] attribution -->
+<section class="qsep" aria-label="Quote">
+  <img class="bg" src="img/sep-mats-blur.jpg" alt="" width="1600" height="1067" loading="lazy">
+  <div class="shade"></div>
+  <figure class="in rv"><blockquote>“Let your purpose be louder than your distractions.”</blockquote><figcaption>Retreats in the Wild</figcaption></figure>
+</section>
 
 <div id="profiles-3">
 <!-- [CONFIRM] Keenan Collins: photo, role, credentials, retreat and bio not found -->
