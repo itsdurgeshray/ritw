@@ -142,29 +142,44 @@ $$(".tline").forEach(t => {
   figma ? (t.style.setProperty("--p", "100%"), $$("li", t).forEach(li => li.classList.add("on"))) : io.observe(t);
 });
 
+/* ---------- drawn paths at true size ----------
+   Redraws a stretched SVG in real pixels (no preserveAspectRatio="none", no scaled strokes) and shows
+   progress as a shorter path rather than a dash offset, so it imports as plain vectors. */
+const realPath = (svg, base, prog) => {
+  const vb = svg.viewBox.baseVal, W0 = vb.width, H0 = vb.height, d0 = base.getAttribute("d");
+  let sx = 1, L = 0;
+  const size = () => {
+    const w = svg.clientWidth, h = svg.clientHeight; if (!w || !h) return;
+    sx = w / W0; const sy = h / H0;
+    const d = d0.replace(/(-?[\d.]+)[ ,]+(-?[\d.]+)/g, (m, x, y) => `${(x * sx).toFixed(1)} ${(y * sy).toFixed(1)}`);
+    svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.removeAttribute("preserveAspectRatio"); base.setAttribute("d", d); L = base.getTotalLength();
+  };
+  size();
+  return {
+    size, get sx() { return sx; },
+    to(t) {
+      const n = Math.max(1, Math.ceil(L * t / 10)); let d = "";
+      for (let k = 0; k <= n; k++) { const p = base.getPointAtLength(L * t * k / n); d += (k ? "L" : "M") + p.x.toFixed(1) + " " + p.y.toFixed(1); }
+      prog.setAttribute("d", d); const p = base.getPointAtLength(L * t), q = base.getPointAtLength(Math.min(L, L * t + 4));
+      return { x: p.x, y: p.y, u: p.x / sx, angle: Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI };
+    }
+  };
+};
+window.RITW_PATH = realPath;
+
 /* ---------- wavy timeline: a butterfly travels the path as the section scrolls past ---------- */
 $$("[data-road]").forEach(R => {
-  const path = $(".wave .prog", R), svg = $(".wave", R), fly = $(".flyer", R), lis = $$("li", R);
-  if (!path || !fly) return;
-  const L = path.getTotalLength();
-  path.style.strokeDasharray = L;
-  const stops = [100, 300, 500, 700, 900];
+  const svg = $(".wave", R), fly = $(".flyer", R), lis = $$("li", R);
+  if (!svg || !fly) return;
+  const P = realPath(svg, $(".base", svg), $(".prog", svg)), stops = [100, 300, 500, 700, 900];
   const place = t => {
-    t = Math.max(0, Math.min(1, t));
-    path.style.strokeDashoffset = L * (1 - t);
-    const pt = path.getPointAtLength(L * t), ahead = path.getPointAtLength(Math.min(L, L * t + 4));
-    const sx = svg.clientWidth / 1000, sy = svg.clientHeight / 140;
-    const x = pt.x * sx, y = svg.offsetTop + pt.y * sy;
-    const ang = Math.atan2((ahead.y - pt.y) * sy, (ahead.x - pt.x) * sx) * 180 / Math.PI;
-    fly.style.transform = `translate(${x}px, ${y}px) translate(-50%,-50%) rotate(${ang * .5}deg)`;
-    lis.forEach((li, k) => li.classList.toggle("on", pt.x >= stops[k] - 2));
+    const p = P.to(Math.max(0, Math.min(1, t)));
+    fly.style.transform = `translate(${p.x - fly.offsetWidth / 2}px, ${(parseFloat(getComputedStyle(svg).top) || 0) + p.y - fly.offsetHeight / 2}px)`;
+    lis.forEach((li, k) => li.classList.toggle("on", p.u >= stops[k] - 2));
   };
   if (figma || matchMedia("(prefers-reduced-motion: reduce)").matches) { place(1); return; }
-  const tick = () => {
-    const r = R.getBoundingClientRect(), vh = innerHeight;
-    place((vh * .8 - r.top) / (r.height + vh * .3));
-  };
-  addEventListener("scroll", tick, { passive: true }); addEventListener("resize", tick); tick();
+  const tick = () => { const r = R.getBoundingClientRect(), vh = innerHeight; place((vh * .8 - r.top) / (r.height + vh * .3)); };
+  addEventListener("scroll", tick, { passive: true }); addEventListener("resize", () => { P.size(); tick(); }); tick();
 });
 
 /* ---------- centre-focus carousel (.cflow): middle slide larger, neighbours peek in ----------
@@ -173,7 +188,8 @@ $$("[data-road]").forEach(R => {
 $$(".cflow").forEach(C => {
   const slides = $$(".slide", C), n = slides.length, dots = $(".dots", C), caps = $$(".cap [data-i]", C);
   let i = 0, timer, paused = false;
-  const W = () => slides[0].offsetWidth;
+  const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;height:0;width:var(--cf-w,440px)"; C.append(probe);
+  const W = () => probe.offsetWidth;
   const draw = () => {
     const w = W();
     slides.forEach((s, k) => {

@@ -19,10 +19,11 @@ body{--rs-foot-bg:var(--grey)}
 .reel .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 16px;background:linear-gradient(0deg,rgba(20,24,26,.85),rgba(20,24,26,0));color:var(--cream)}
 .reel .cap small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,236,.75)}
 .reel .cap b{display:block;margin-top:4px;font-family:var(--display);font-weight:400;font-size:19px;line-height:1.2}
-.reel .snd{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(20,24,26,.45);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer}
+.reel .snd{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(20,24,26,.6);color:#fff;display:grid;place-items:center;cursor:pointer}
 .reel .snd svg{width:15px;height:15px}
 @media (max-width:1024px){.reels{grid-template-columns:repeat(5,42%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:-24px;padding-right:24px}.reels::-webkit-scrollbar{display:none}.reel{scroll-snap-align:start}}
 @media (max-width:600px){.reels{grid-template-columns:repeat(5,64%);margin-right:-16px;padding-right:16px}}
+.reel{position:relative}.reel .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.reel video{position:relative}
 </style>
 </head>
 <body data-page="testimonials">
@@ -30,7 +31,7 @@ body{--rs-foot-bg:var(--grey)}
 <main id="main">
 
 <!-- ================= 1 HERO ================= -->
-<section class="phero">
+<section class="phero"><i class="ov" aria-hidden="true"></i>
   <img src="img/group-taj.jpg" alt="A group of guests together on a rooftop at sunrise" width="1400" height="934" style="object-position:50% 35%">
   <div class="in rv">
     <p class="ey">Guest stories</p>
@@ -49,11 +50,11 @@ body{--rs-foot-bg:var(--grey)}
       <p class="lede-c rv">In their own voices, a few weeks or a few years after coming home.</p>
     </div>
     <div class="reels">
-      <figure class="reel rv"><video data-autoplay muted loop playsinline preload="metadata" poster="img/group-taj.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>India Pilgrimage</small><b>Ten days that became a lifetime</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
-      <figure class="reel rv d1"><video data-autoplay muted loop playsinline preload="metadata" poster="img/lake-mats.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>Nambwa</small><b>Morning practice by the river</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
-      <figure class="reel rv d2"><video data-autoplay muted loop playsinline preload="metadata" poster="img/p-reclaimer.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>Wild Woman</small><b>I found my own rhythm again</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
-      <figure class="reel rv d3"><video data-autoplay muted loop playsinline preload="metadata" poster="img/p-threshold.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>Untamed Men</small><b>Who I am without the title</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
-      <figure class="reel rv d4"><video data-autoplay muted loop playsinline preload="metadata" poster="img/dance.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>Nambwa</small><b>Strangers, then soul family</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
+      <figure class="reel rv"><img class="pst" src="img/group-taj.jpg" alt=""><video data-autoplay muted loop playsinline preload="metadata" poster="img/group-taj.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>India Pilgrimage</small><b>Ten days that became a lifetime</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
+      <figure class="reel rv d1"><img class="pst" src="img/lake-mats.jpg" alt=""><video data-autoplay muted loop playsinline preload="metadata" poster="img/lake-mats.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>Nambwa</small><b>Morning practice by the river</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
+      <figure class="reel rv d2"><img class="pst" src="img/p-reclaimer.jpg" alt=""><video data-autoplay muted loop playsinline preload="metadata" poster="img/p-reclaimer.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>Wild Woman</small><b>I found my own rhythm again</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
+      <figure class="reel rv d3"><img class="pst" src="img/p-threshold.jpg" alt=""><video data-autoplay muted loop playsinline preload="metadata" poster="img/p-threshold.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>Untamed Men</small><b>Who I am without the title</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
+      <figure class="reel rv d4"><img class="pst" src="img/dance.jpg" alt=""><video data-autoplay muted loop playsinline preload="metadata" poster="img/dance.jpg" src="video/lodge-film.mp4"></video><figcaption class="cap"><small>Nambwa</small><b>Strangers, then soul family</b></figcaption><button class="snd" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/></svg></button></figure>
     </div>
   </div>
 </section>
@@ -67,11 +68,11 @@ body{--rs-foot-bg:var(--grey)}
       <h2 class="sh rv" id="words-h">In Their Own Words</h2>
     </div>
     <div class="wall">
-      <button class="vid-card rv" type="button" data-video="video/lodge-film.mp4"><img src="img/group-taj.jpg" alt="" width="1400" height="934" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12z"/></svg></span><span class="cap"><small>Guest film · India Pilgrimage</small><b>Ten days that became a lifetime</b></span></button>
+      <button class="vid-card rv" type="button" data-video="video/lodge-film.mp4"><i class="ov" aria-hidden="true"></i><img src="img/group-taj.jpg" alt="" width="1400" height="934" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12z"/></svg></span><span class="cap"><small>Guest film · India Pilgrimage</small><b>Ten days that became a lifetime</b></span></button>
       <article class="rv-card rv"><span class="qm" aria-hidden="true">“</span><div class="who"><span class="av">CH</span><div><b>Christine Henke</b><span>Retreat at Nambwa</span></div></div><p>“This healing retreat was absolutely magical. We all got so many tools to live our life more fully, connected to all beings and to live with increased mindfulness and consciousness.”</p></article>
       <article class="rv-card rv"><span class="qm" aria-hidden="true">“</span><div class="who"><span class="av">IM</span><div><b>Ishanie Munn</b><span>The Incredible India Pilgrimage</span></div></div><p>“This may be advertised as a 10-day retreat, but it is SO much more”</p></article>
       <article class="rv-card rv"><span class="qm" aria-hidden="true">“</span><div class="who"><span class="av">NG</span><div><b>Nadja Geiger</b><span>Retreat at Nambwa</span></div></div><p>“What an incredible experience; soul searching in the utmost beauty of raw nature. A shout out to the strong women by my side. I’m ready to write a new chapter.”</p></article>
-      <button class="vid-card rv" type="button" data-video="video/lodge-film.mp4"><img src="img/lake-mats.jpg" alt="" width="1080" height="720" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12z"/></svg></span><span class="cap"><small>Guest film · Nambwa</small><b>Morning practice by the river</b></span></button>
+      <button class="vid-card rv" type="button" data-video="video/lodge-film.mp4"><i class="ov" aria-hidden="true"></i><img src="img/lake-mats.jpg" alt="" width="1080" height="720" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L19.5 12z"/></svg></span><span class="cap"><small>Guest film · Nambwa</small><b>Morning practice by the river</b></span></button>
       <article class="rv-card rv"><span class="qm" aria-hidden="true">“</span><div class="who"><span class="av">U</span><div><b>Ute</b><span>Retreat at Nambwa</span></div></div><p>“The retreat exceeded my expectations, but this was also due to the special companionship. The participating women and the setting of the lodge, as well as the loving management by Tinolla and Hella were partly responsible for the success and intensity of the experience.”</p></article>
       <article class="rv-card rv"><span class="qm" aria-hidden="true">“</span><div class="who"><span class="av">D</span><div><b>Dom</b><span>Retreat at Nambwa</span></div></div><p>“I loved that I got to experience a different part of the country. I loved how it felt very spiritual in a yogi sense and brought everyone together like a family. The lodge is just marvellous!”</p></article>
     </div>
@@ -80,8 +81,8 @@ body{--rs-foot-bg:var(--grey)}
 
 <!-- ================= 4 CTA ================= -->
 <section class="ctacard" aria-labelledby="cta-h">
-  <div class="card rv">
-    <img src="img/dance.jpg" alt="" width="1080" height="720" loading="lazy">
+  <div class="card rv"><i class="ov" aria-hidden="true"></i>
+    <img src="img/blur/dance.jpg" alt="" width="1080" height="720" loading="lazy">
     <div>
       <p class="ey">Your turn</p>
       <h2 id="cta-h">Your Story Starts Here</h2>

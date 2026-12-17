@@ -70,8 +70,8 @@ body.figma .tswitch{display:none}
 .cq{padding:clamp(56px,6vw,96px) 0;background:var(--white)}
 .cq .card{position:relative;isolation:isolate;overflow:hidden;width:min(1240px,100% - 48px);margin-inline:auto;border-radius:22px;padding:clamp(72px,8vw,120px) 24px;text-align:center;color:var(--cream)}
 .cq .card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.cq .card::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(30,35,38,.58)}
-.cq .fly{background:var(--cream)}
+.cq .card>.ov{position:absolute;inset:0;z-index:-1;background:rgba(30,35,38,.58)}
+.cq .fly{background:url(img/butterfly-mark.png) center/contain no-repeat}
 .cq blockquote{margin:24px auto 0;max-width:900px;font-family:var(--display);font-weight:300;font-size:clamp(28px,3vw,44px);line-height:1.25;text-wrap:balance}
 .cq cite{display:block;margin-top:18px;font-size:13px;letter-spacing:.06em;color:rgba(247,244,236,.75)}
 /* every retreat holds one teaching: four columns with rules between */
@@ -96,7 +96,7 @@ body.figma .tswitch{display:none}
 <main id="main">
 
 <!-- ================= 1 HERO: the leopard with a monarch butterfly ================= -->
-<section class="phero tall">
+<section class="phero tall"><i class="ov" aria-hidden="true"></i>
   <img src="img/truths-leopard.jpg" alt="A leopard watching a monarch butterfly" width="2400" height="1350" style="object-position:72% 42%">
   <div class="in rv">
     <p class="ey">Our philosophy</p>
@@ -368,7 +368,7 @@ body.figma .tswitch{display:none}
 
 <!-- ================= 10 CLOSING QUOTE: background image with overlay ================= -->
 <section class="cq" aria-label="Closing quote">
-  <div class="card rv">
+  <div class="card rv"><i class="ov" aria-hidden="true"></i>
     <img src="img/p-reclaimer.jpg" alt="" width="1080" height="720" loading="lazy" style="object-position:50% 60%">
     <span class="fly" aria-hidden="true"></span>
     <blockquote>“Your soul will always whisper your truth back to you. Silence it, and one day the whisper becomes a roar.”</blockquote>
@@ -399,8 +399,8 @@ body.figma .tswitch{display:none}
 
 <!-- ================= 12 FIND YOUR CIRCLE ================= -->
 <section class="ctacard" aria-labelledby="cta-h">
-  <div class="card rv">
-    <img src="img/p-seeker.jpg" alt="" width="1080" height="720" loading="lazy">
+  <div class="card rv"><i class="ov" aria-hidden="true"></i>
+    <img src="img/blur/p-seeker.jpg" alt="" width="1080" height="720" loading="lazy">
     <div>
       <p class="ey">Not sure yet?</p>
       <h2 id="cta-h">Find Your Circle</h2>
